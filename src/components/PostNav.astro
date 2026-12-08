@@ -1,0 +1,113 @@
+---
+import Icon from './Icon.astro';
+import { withBase } from '../lib/paths';
+
+interface NavItem {
+  title: string;
+  href: string;
+}
+
+interface Props {
+  back: { label: string; href: string };
+  previous?: NavItem | null;
+  next?: NavItem | null;
+}
+
+const { back, previous, next } = Astro.props;
+---
+
+<nav class="post-nav" aria-label="Project navigation">
+  <a class="post-nav__back" href={withBase(back.href)}>
+    <Icon name="arrow-left" size={16} />
+    <span>{back.label}</span>
+  </a>
+
+  {(previous || next) && (
+    <div class="post-nav__neighbours">
+      {previous && (
+        <a class="post-nav__item" href={withBase(previous.href)}>
+          <span class="post-nav__label">Previous</span>
+          <span>{previous.title}</span>
+        </a>
+      )}
+      {next && (
+        <a class="post-nav__item post-nav__item--next" href={withBase(next.href)}>
+          <span class="post-nav__label">Next</span>
+          <span>{next.title}</span>
+        </a>
+      )}
+    </div>
+  )}
+</nav>
+
+<style scoped>
+.post-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-block-start: var(--space-9);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.post-nav__back,
+.post-nav__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  text-decoration: none;
+}
+
+.post-nav__back {
+  color: var(--color-text-secondary);
+}
+
+.post-nav__back:hover,
+.post-nav__item:hover {
+  color: var(--color-accent);
+}
+
+.post-nav__neighbours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.post-nav__item {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  max-width: 32ch;
+}
+
+.post-nav__item--next {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.post-nav__label {
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .post-nav {
+    flex-direction: column;
+  }
+
+  .post-nav__neighbours {
+    flex-direction: column;
+  }
+
+  .post-nav__item--next {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+</style>

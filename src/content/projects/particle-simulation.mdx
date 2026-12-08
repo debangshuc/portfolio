@@ -14,6 +14,10 @@ coverAlt: "Screenshot of red particles colliding inside a black simulation windo
 draft: false
 ---
 
+import Figure from '@components/Figure.astro';
+import previewFrame from '../../assets/projects/particle-simulation/preview-frame.webp';
+import collisionDiagram from '../../assets/projects/particle-simulation/collision-detection.png';
+
 ## The problem
 
 Particle Simulation started as a way to learn graphics and physics by building
@@ -21,6 +25,12 @@ the simulation loop from scratch. The constraint was the stack: pure C and
 Raylib, with no engine or physics library. The goal was not a general-purpose
 engine, but a small system where gravity, collisions, and collision response
 could be observed and changed directly.
+
+<Figure
+  src={previewFrame}
+  alt="Screenshot of red particles colliding inside a black simulation window, with an FPS counter in the top-left corner."
+  caption="Fig. 01 — The simulation running with 100 particles; gravity, wall collisions, and pairwise collisions are active."
+/>
 
 ## Approach and decisions
 
@@ -40,6 +50,13 @@ slop, scales the remainder by 0.8, and moves each particle by half the
 correction. Without it, overlaps persist and stacking looks wrong. With it, the
 solver can separate particles before applying the impulse, so the response
 starts from a less entangled state.
+
+<Figure
+  src={collisionDiagram}
+  alt="Hand-drawn diagram showing two overlapping circles, the distance formula, the collision normal, and the overlap along the radii."
+  caption="Fig. 02 — Overlap along the collision normal: the distance test and penetration depth used by the correction step."
+  widths={[720, 1080, 1440]}
+/>
 
 ## What I learned
 

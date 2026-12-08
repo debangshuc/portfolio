@@ -1,0 +1,167 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import TechList from '../../components/TechList.astro';
+import ArrowLink from '../../components/ArrowLink.astro';
+import Prose from '../../components/Prose.astro';
+import PostNav from '../../components/PostNav.astro';
+import { site } from '../../data/site';
+import { getProjectNeighbours } from '../../lib/content';
+import { formatDate, isoDate } from '../../lib/dates';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+
+  return projects.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+const neighbours = await getProjectNeighbours(data.slug);
+
+const canonicalPath = `/projects/${data.slug}/`;
+const title = `${data.title} — ${site.name}`;
+const description = data.summary;
+---
+
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath}>
+  <div class="project-page container">
+    <Breadcrumb
+      items={[
+        { label: 'Projects', href: '/projects/' },
+        { label: data.title },
+      ]}
+    />
+
+    <PageHeader kicker="Project" title={data.title} intro={data.summary}>
+      <dl class="project-meta">
+        <div>
+          <dt>Status</dt>
+          <dd><StatusBadge status={data.status} /></dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd><TechList items={data.stack} variant="detail" /></dd>
+        </div>
+        <div>
+          <dt>Repository</dt>
+          <dd>
+            {data.repoUrl ? (
+              <ArrowLink
+                href={data.repoUrl}
+                label="Repository"
+                external
+                variant="mono"
+              />
+            ) : (
+              <span class="project-meta__muted">{data.repoNote ?? 'Not public'}</span>
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>Updated</dt>
+          <dd>
+            {data.updated ? (
+              <time datetime={isoDate(data.updated)}>{formatDate(data.updated)}</time>
+            ) : (
+              <span class="project-meta__muted">Not dated</span>
+            )}
+          </dd>
+        </div>
+      </dl>
+    </PageHeader>
+
+    <div class="project-body">
+      <Prose>
+        <Content />
+      </Prose>
+    </div>
+
+    <PostNav
+      back={{ label: 'All projects', href: '/projects/' }}
+      previous={
+        neighbours.previous
+          ? {
+              title: neighbours.previous.title,
+              href: `/projects/${neighbours.previous.slug}/`,
+            }
+          : null
+      }
+      next={
+        neighbours.next
+          ? {
+              title: neighbours.next.title,
+              href: `/projects/${neighbours.next.slug}/`,
+            }
+          : null
+      }
+    />
+  </div>
+</BaseLayout>
+
+<style scoped>
+.project-page {
+  padding-block-end: var(--space-8);
+}
+
+.project-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin-block: var(--space-6) 0;
+  padding-block-start: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.project-meta > div {
+  padding-block: var(--space-3);
+  padding-inline-end: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.project-meta dt {
+  margin-block-end: var(--space-2);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-label);
+  text-transform: uppercase;
+}
+
+.project-meta dd {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-small);
+}
+
+.project-meta__muted {
+  color: var(--color-text-secondary);
+}
+
+.project-body {
+  padding-block: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .project-meta {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .project-meta > div:last-child {
+    padding-inline-end: 0;
+  }
+}
+</style>

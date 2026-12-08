@@ -1,0 +1,45 @@
+---
+interface Props {
+  kicker?: string;
+  title: string;
+  intro?: string;
+  class?: string;
+}
+
+const { kicker, title, intro, class: className } = Astro.props;
+---
+
+<header class:list={['page-header', className]}>
+  {kicker && <p class="page-header__kicker">{kicker}</p>}
+  <h1>{title}</h1>
+  {intro && <p class="page-header__intro">{intro}</p>}
+  <slot />
+</header>
+
+<style scoped>
+.page-header {
+  padding-block: clamp(4rem, 8vw, 7rem) var(--space-7);
+}
+
+.page-header__kicker {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-label);
+  text-transform: uppercase;
+}
+
+.page-header h1 {
+  max-width: 20ch;
+}
+
+.page-header__intro {
+  max-width: var(--measure-lead);
+  margin-block: var(--space-5) 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+}
+</style>

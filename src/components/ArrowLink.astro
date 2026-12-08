@@ -1,0 +1,97 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  external?: boolean;
+  variant?: 'inline' | 'nav' | 'cta' | 'mono';
+  icon?: 'arrow-right' | 'arrow-up-right' | 'rss' | 'file-text';
+  hideIcon?: boolean;
+  class?: string;
+}
+
+import Icon from './Icon.astro';
+
+const {
+  href,
+  label,
+  external = false,
+  variant = 'inline',
+  icon,
+  hideIcon = false,
+  class: className,
+} = Astro.props;
+
+const iconName = icon ?? (external ? 'arrow-up-right' : 'arrow-right');
+---
+
+<a
+  class:list={['arrow-link', `arrow-link--${variant}`, className]}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  <span>{label}</span>
+  {!hideIcon && <Icon name={iconName} size={16} />}
+  {external && <span class="visually-hidden"> (opens in a new tab)</span>}
+</a>
+
+<style scoped>
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.arrow-link :global(.icon) {
+  color: var(--color-text-secondary);
+  transition: color var(--duration-fast) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.arrow-link--inline {
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 0.18em;
+}
+
+.arrow-link--cta {
+  font-weight: var(--weight-body-medium);
+}
+
+.arrow-link--mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arrow-link:hover {
+    color: var(--color-accent);
+  }
+
+  .arrow-link:hover :global(.icon) {
+    color: var(--color-accent);
+    transform: translateX(var(--motion-distance));
+  }
+}
+
+.arrow-link:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow-link :global(.icon) {
+    transition: none;
+  }
+
+  .arrow-link:hover :global(.icon) {
+    transform: none;
+  }
+}
+</style>

@@ -1,0 +1,60 @@
+---
+import type { ProjectStatus } from '../types';
+
+interface Props {
+  status: ProjectStatus;
+}
+
+const { status } = Astro.props;
+
+const labels: Record<ProjectStatus, string> = {
+  'in-progress': 'In progress',
+  prototype: 'Prototype',
+  paused: 'Paused',
+  shipped: 'Shipped',
+  archived: 'Archived',
+};
+
+const label = labels[status];
+---
+
+<span class:list={['status-badge', `status-badge--${status}`]} data-status={status}>
+  <span class="status-badge__dot" aria-hidden="true"></span>
+  <span>{label}</span>
+</span>
+
+<style scoped>
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: transparent;
+}
+
+.status-badge--in-progress .status-badge__dot,
+.status-badge--prototype .status-badge__dot {
+  background: var(--color-accent);
+}
+
+.status-badge--shipped .status-badge__dot {
+  background: var(--color-text);
+}
+
+.status-badge--paused .status-badge__dot,
+.status-badge--archived .status-badge__dot {
+  border: 1px solid var(--color-border-strong);
+}
+</style>
