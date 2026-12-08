@@ -1,0 +1,149 @@
+---
+import type { ProjectSummary } from '../types';
+import Icon from './Icon.astro';
+import StatusBadge from './StatusBadge.astro';
+import TechList from './TechList.astro';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  project: ProjectSummary;
+  index: number;
+  variant?: 'home' | 'index';
+}
+
+const { project, index, variant = 'home' } = Astro.props;
+const displayIndex = String(index).padStart(2, '0');
+const href = withBase(`/projects/${project.slug}/`);
+---
+
+<article class:list={['project-entry', `project-entry--${variant}`]}>
+  <span class="project-entry__index" aria-hidden="true">{displayIndex}</span>
+
+  <div class="project-entry__main">
+    <h3 class="project-entry__title">
+      <a href={href}>
+        <span>{project.title}</span>
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </h3>
+    <p class="project-entry__summary">{project.summary}</p>
+  </div>
+
+  <div class="project-entry__meta">
+    <StatusBadge status={project.status} />
+    <TechList items={project.stack} max={3} />
+  </div>
+</article>
+
+<style scoped>
+.project-entry {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: var(--space-3) var(--space-5);
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.project-entry__index {
+  padding-block-start: 0.35em;
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-label);
+}
+
+.project-entry__main {
+  min-width: 0;
+}
+
+.project-entry__title {
+  margin: 0;
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-h3);
+}
+
+.project-entry__title a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.project-entry__title :global(.icon) {
+  color: var(--color-text-secondary);
+  transition: color var(--duration-fast) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.project-entry__summary {
+  max-width: 58ch;
+  margin-block: var(--space-3) 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.project-entry--index .project-entry__summary {
+  -webkit-line-clamp: 3;
+}
+
+.project-entry__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  grid-column: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-entry__title a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.18em;
+  }
+
+  .project-entry__title a:hover :global(.icon) {
+    color: var(--color-accent);
+    transform: translateX(var(--motion-distance));
+  }
+}
+
+.project-entry__title a:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+@media (min-width: 768px) {
+  .project-entry {
+    grid-template-columns: 3rem minmax(0, 1fr) minmax(12rem, 16rem);
+    gap: var(--space-6);
+  }
+
+  .project-entry__meta {
+    grid-column: 3;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-block-start: 0.25em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-entry__title :global(.icon) {
+    transition: none;
+  }
+
+  .project-entry__title a:hover :global(.icon) {
+    transform: none;
+  }
+}
+</style>

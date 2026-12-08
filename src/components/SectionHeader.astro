@@ -1,0 +1,67 @@
+---
+interface Props {
+  id: string;
+  index?: string;
+  title: string;
+  intro?: string;
+}
+
+const { id, index, title, intro } = Astro.props;
+---
+
+<header class="section-header">
+  {index && <span class="section-header__index" aria-hidden="true">{index}</span>}
+  <h2 id={`${id}-title`}>{title}</h2>
+  {intro && <p class="section-header__intro">{intro}</p>}
+</header>
+
+<style scoped>
+.section-header {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-end: var(--space-6);
+}
+
+.section-header__index {
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-label);
+}
+
+.section-header h2 {
+  margin: 0;
+}
+
+.section-header__intro {
+  max-width: var(--measure-lead);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+}
+
+@media (min-width: 1024px) {
+  .section-header {
+    grid-template-columns: 2fr 6fr 4fr;
+    align-items: start;
+    gap: var(--grid-gap);
+    margin-block-end: var(--space-7);
+  }
+
+  .section-header__index {
+    padding-block-start: 0.45em;
+  }
+
+  .section-header h2 {
+    grid-column: 2;
+  }
+
+  .section-header__intro {
+    grid-column: 3;
+    padding-block-start: 0.25em;
+  }
+}
+</style>

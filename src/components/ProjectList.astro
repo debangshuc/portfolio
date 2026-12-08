@@ -1,0 +1,61 @@
+---
+import type { ProjectSummary } from '../types';
+import ProjectEntry from './ProjectEntry.astro';
+import ArrowLink from './ArrowLink.astro';
+
+interface Props {
+  projects: ProjectSummary[];
+  variant?: 'home' | 'index';
+  showAllLink?: {
+    label: string;
+    href: string;
+  };
+}
+
+const { projects, variant = 'home', showAllLink } = Astro.props;
+---
+
+{projects.length > 0 && (
+  <div class="project-list">
+    <ol>
+      {projects.map((project, index) => (
+        <li>
+          <ProjectEntry project={project} index={index + 1} variant={variant} />
+        </li>
+      ))}
+    </ol>
+    {showAllLink && (
+      <div class="project-list__more">
+        <ArrowLink href={showAllLink.href} label={showAllLink.label} variant="nav" />
+      </div>
+    )}
+  </div>
+)}
+
+<style scoped>
+.project-list {
+  border-top: 1px solid var(--color-border);
+}
+
+.project-list ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-list li:last-child :global(.project-entry) {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.project-list__more {
+  display: flex;
+  justify-content: flex-start;
+  padding-block-start: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .project-list__more {
+    justify-content: flex-end;
+  }
+}
+</style>

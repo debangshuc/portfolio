@@ -1,9 +1,30 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import ProjectList from "../components/ProjectList.astro";
 import { site } from "../data/site";
+import { getVisibleProjects } from "../lib/content";
+import { withBase } from "../lib/paths";
 
 const title = "Debangshu Chakraborty — Computer Science undergraduate";
 const description = site.description;
+
+const allProjects = await getVisibleProjects();
+const homepageProjects = allProjects.slice(0, 3);
+const hasShipped = allProjects.some((project) => project.status === "shipped");
+
+const sectionOrder = [
+  { key: "projects", enabled: homepageProjects.length > 0 },
+] as const;
+
+const sectionNumbers: Record<string, string> = {};
+let sectionCount = 0;
+for (const section of sectionOrder) {
+  if (section.enabled) {
+    sectionCount += 1;
+    sectionNumbers[section.key] = String(sectionCount).padStart(2, "0");
+  }
+}
 ---
 
 <BaseLayout title={title} description={description} canonicalPath="/">
@@ -11,6 +32,25 @@ const description = site.description;
     <h1 class="home-shell__name">{site.name}</h1>
     <p class="home-shell__role">{site.role}</p>
   </div>
+
+  {homepageProjects.length > 0 && (
+    <Section
+      id="projects"
+      index={sectionNumbers.projects}
+      title={hasShipped ? "Selected projects" : "Current work"}
+      intro="Work I have built or am building, with the decisions behind it."
+    >
+      <ProjectList
+        projects={homepageProjects}
+        variant="home"
+        showAllLink={
+          allProjects.length > 3
+            ? { label: "All projects", href: withBase("/projects/") }
+            : undefined
+        }
+      />
+    </Section>
+  )}
 </BaseLayout>
 
 <style scoped>

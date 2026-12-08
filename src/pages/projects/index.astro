@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { site } from '../../data/site';
+import { getVisibleProjects } from '../../lib/content';
+import { withBase } from '../../lib/paths';
+
+const projects = await getVisibleProjects();
+const title = `Projects — ${site.name}`;
+const description =
+  'Selected and current software projects by Debangshu Chakraborty, with the engineering decisions behind them.';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/projects/">
+  <div class="container">
+    <PageHeader
+      kicker="Projects"
+      title="Projects"
+      intro="Work I have built or am building, with the decisions behind it."
+    />
+
+    {projects.length > 0 ? (
+      <ProjectList projects={projects} variant="index" />
+    ) : (
+      <EmptyState
+        label="In progress"
+        title="No public case studies yet."
+        body="The first project is being built and documented."
+        action={{ label: 'Read the log', href: withBase('/log/') }}
+      />
+    )}
+  </div>
+</BaseLayout>
