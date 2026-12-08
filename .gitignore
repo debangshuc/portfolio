@@ -11,3 +11,8 @@ npm-debug.log*
 coverage/
 playwright-report/
 test-results/
+
+# Local-only planning and references (intentionally not in the repository)
+/docs/
+/references/
+/state.md

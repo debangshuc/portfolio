@@ -2,10 +2,6 @@
 
 Static portfolio built with Astro and deployed to GitHub Pages.
 
-## Read first
-
-Implementation progress is tracked in [`state.md`](state.md). Every agent must read it before editing.
-
 ## Commands
 
 ```powershell
@@ -28,9 +24,9 @@ npm run preview
 - `src/styles/` — tokens and global styles.
 - `src/assets/` — imported images and fonts.
 - `public/` — static files copied as-is.
-- `docs/spec/` — source specifications.
-- `docs/IMPLEMENTATION_PLAN.md` — ticket execution plan.
-- `references/` — visual references; read-only.
+
+Planning documents, the implementation ledger, and visual references are kept
+local and are intentionally excluded from the repository.
 
 ## Local development
 
@@ -52,10 +48,10 @@ npm run preview
 
 GitHub Pages deploys run from [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
 
-- **Push to `main`:** installs dependencies, runs `npm run check`, builds with
-  `SITE_URL` and `BASE_PATH`, uploads `dist/`, and deploys with the official
-  GitHub Pages actions.
-- **Pull requests:** run the same install/check/build steps and do not deploy.
+- **Push to `main`:** installs dependencies, runs `npm run typecheck` and
+  `npm run check`, builds with `SITE_URL` and `BASE_PATH`, uploads `dist/`, and
+  deploys with the official GitHub Pages actions.
+- **Pull requests:** run the same install/typecheck/check/build steps and do not deploy.
 - **Runtime:** Node 22 with npm cache; one concurrent Pages deployment, newer
   runs cancel in-progress ones.
 - **Permissions:** `contents: read`, `pages: write`, `id-token: write`; no
@@ -72,11 +68,5 @@ Variables):
 
 The workflow falls back to these values when the variables are unset.
 
-Before the first deploy, the repository owner must enable Pages once:
-
-1. Open **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-
-Until that manual step is done, the workflow can build but deployment stays
-blocked. The site then serves from
-`https://debangshuc.github.io/portfolio/`.
+GitHub Pages is configured with **Settings → Pages → Source: GitHub Actions**.
+The site serves from `https://debangshuc.github.io/portfolio/`.
