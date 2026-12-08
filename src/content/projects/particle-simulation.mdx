@@ -1,0 +1,54 @@
+---
+title: "Particle Simulation"
+slug: "particle-simulation"
+summary: "A real-time 2D particle simulation in C and Raylib, built to understand collision detection and impulse-based response."
+status: "prototype"
+stack: ["C", "Raylib"]
+repoUrl: "https://github.com/debangshuc/particle-simulation"
+started: "2026-05"
+updated: 2026-05-19
+featured: true
+order: 1
+cover: "../../assets/projects/particle-simulation/preview-frame.webp"
+coverAlt: "Screenshot of red particles colliding inside a black simulation window, with an FPS counter in the top-left corner."
+draft: false
+---
+
+## The problem
+
+Particle Simulation started as a way to learn graphics and physics by building
+the simulation loop from scratch. The constraint was the stack: pure C and
+Raylib, with no engine or physics library. The goal was not a general-purpose
+engine, but a small system where gravity, collisions, and collision response
+could be observed and changed directly.
+
+## Approach and decisions
+
+The first version uses impulse-based collision response rather than Verlet or
+position-based dynamics. Impulse response made the bouncing behaviour and
+mass-dependent exchange explicit, which was easier to reason about while
+learning. Verlet/PBD remains the alternative for a later version. The
+implementation uses a fixed array of 100 particles and pairwise collision
+checks, which keeps the code direct but limits scaling. Raylib provides the
+window, input, timing, and drawing; the physics is implemented directly.
+
+## Implementation notes
+
+Overlap correction handles the case where two circles are already intersecting.
+The code measures penetration along the collision normal, subtracts a small
+slop, scales the remainder by 0.8, and moves each particle by half the
+correction. Without it, overlaps persist and stacking looks wrong. With it, the
+solver can separate particles before applying the impulse, so the response
+starts from a less entangled state.
+
+## What I learned
+
+Jitter and instability were the main problems. A single pass was not enough, so
+the loop runs four substeps and four collision iterations per frame. That costs
+CPU time, but the extra work made the motion visibly more stable and showed why
+iterative solvers need more than one pass.
+
+## Next
+
+The next step is a Verlet/PBD solver. The current prototype is public and works,
+but it is still a learning implementation, not a general physics engine.
