@@ -43,7 +43,7 @@ It does **not** mean a server, API, database, authentication, or runtime request
 | --- | --- | --- | --- |
 | Data / backend-equivalent | T02, T04, T12 | `src/data/`, `src/content/`, `src/lib/`, `src/types.ts`, `src/content.config.ts`, content assets, feed/sitemap/robots endpoints | `.astro` UI components, page layouts, CSS, visual design |
 | Frontend | T03, T05-T11 | `src/components/`, `src/layouts/`, `src/pages/`, `src/styles/`, figure placement inside approved MDX | schemas, content query helpers, site data values, feed endpoints |
-| Platform | T00, T01, T13, T14 | project config, CI, analytics integration, release checks, small cross-cutting fixes | product content, new features, visual redesign |
+| Platform | T00, T01, T01B, T13, T14 | project config, CI, analytics integration, release checks, small cross-cutting fixes | product content, new features, visual redesign |
 
 If a ticket needs a change in another layer, stop and add a new ticket to `state.md`. Do not mix layers in one ticket.
 
@@ -109,7 +109,8 @@ These apply before any ticket starts:
 
 ```
 T00 Scaffold
- ├─> T01 Deploy pipeline
+ ├─> T01 Pages config
+ │    └─> T01B Live Pages (external enablement)
  └─> T02 Data contracts
        ├─> T04 Content pipeline
        └─> T03 Visual shell (also needs T01)
@@ -134,7 +135,7 @@ Parallel-safe after T04:
 - T12 can start after T05 and T07.
 - T14 is last.
 
-To minimise conflicts, the default order is **T00 → T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → T09 → T10 → T11 → T12 → T13 → T14**.
+To minimise conflicts, the default order is **T00 → T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → T09 → T10 → T11 → T12 → T13 → T01B → T14**.
 
 ---
 
@@ -143,7 +144,8 @@ To minimise conflicts, the default order is **T00 → T01 → T02 → T03 → T0
 | ID | Ticket | Layer | Vertical outcome | Depends on | Initial state |
 | --- | --- | --- | --- | --- | --- |
 | T00 | Scaffold and structure guardrails | Platform | A clean Astro project that builds and enforces folder boundaries | — | ready |
-| T01 | GitHub Pages pipeline | Platform | A live shell URL under the `/portfolio/` base path | T00, GitHub repo/Pages | blocked |
+| T01 | GitHub Pages pipeline configuration | Platform | Workflow + local `/portfolio/` base-path verification | T00, remote repo | blocked |
+| T01B | Enable Pages and verify live deployment | Platform | Live URL under `/portfolio/` with correct assets | T01, Pages source enabled | blocked |
 | T02 | Identity, navigation, skills, contributions, path contracts | Data | Typed real data that all UI tickets consume | T00, content approval | blocked |
 | T03 | Design tokens, fonts, and app shell | Frontend | Navigable, styled shell with header, footer, skip link, metadata | T01, T02, reference review | blocked |
 | T04 | Content pipeline, project content, media, helpers | Data | Validated project record and reusable content helpers | T00, T02, approved case study | blocked |
@@ -235,18 +237,17 @@ npm run build
 
 ---
 
-### T01 — GitHub Pages pipeline
+### T01 — GitHub Pages pipeline configuration
 
 **Layer:** Platform
-**Goal:** Deploy the scaffold to GitHub Pages under `https://debangshuc.github.io/portfolio/` and prove base-path correctness before UI work.
-**Vertical outcome:** A push to `main` builds, uploads, and deploys; a deep path and assets resolve under the subpath.
+**Goal:** Add the GitHub Pages workflow, environment configuration, and local `/portfolio/` base-path verification. Live enablement is a separate platform ticket, T01B.
+**Vertical outcome:** A local production-like build serves correctly under `/portfolio/`, and the workflow is ready to deploy once Pages is enabled.
 
 **Blockers**
 
 - T00 `done`.
 - GitHub repository `debangshuc/portfolio` exists.
-- Pages source is set to **GitHub Actions**.
-- Repository variables `SITE_URL=https://debangshuc.github.io` and `BASE_PATH=/portfolio` are set.
+- No requirement for Pages to be enabled yet.
 
 **Read before starting**
 
@@ -267,15 +268,14 @@ npm run build
 2. Set `trailingSlash: 'always'`, directory build format, and HTML compression.
 3. Add the Pages workflow with Node 22, `npm ci`, `npm run check`, `npm run build`, artifact upload, and deploy.
 4. Add pull-request build checks without deployment.
-5. Add a relative asset/link check under the subpath.
-6. Deploy and verify the live URL.
+5. Build locally with `BASE_PATH=/portfolio`, serve the preview, and verify the base path and sitemap URLs.
 
 **Acceptance criteria**
 
-- [ ] Push to `main` deploys successfully.
-- [ ] `https://debangshuc.github.io/portfolio/` loads.
-- [ ] A deep path such as `/portfolio/` assets and links resolve under the subpath.
-- [ ] No root-relative link breaks under `/portfolio/`.
+- [ ] Workflow exists with correct permissions, concurrency, and PR-only checks.
+- [ ] Local build with `BASE_PATH=/portfolio` and `SITE_URL=https://debangshuc.github.io` succeeds.
+- [ ] Local preview serves at `/portfolio/`; root `/` does not accidentally serve the site.
+- [ ] No root-relative asset/link breaks under the subpath.
 - [ ] Pull requests run build/check and do not deploy.
 - [ ] No secrets are required beyond the Pages token/permissions.
 - [ ] `state.md` is updated.
@@ -283,14 +283,64 @@ npm run build
 **Verification**
 
 ```powershell
+$env:BASE_PATH="/portfolio"
+$env:SITE_URL="https://debangshuc.github.io"
+npm run typecheck
 npm run check
 npm run build
 npm run preview
 ```
 
-Then verify the live Pages URL and a deep asset URL.
+**Out of scope:** enabling Pages, live URL verification (T01B), visual design, content, analytics, 404 polish.
 
-**Out of scope:** visual design, content, analytics, 404 polish.
+---
+
+### T01B — Enable Pages and verify live deployment
+
+**Layer:** Platform
+**Goal:** Enable GitHub Pages for the repository, run the workflow, and verify the live site under the `/portfolio/` base path.
+**Vertical outcome:** `https://debangshuc.github.io/portfolio/` serves the current commit with correct links and assets.
+
+**Blockers**
+
+- T01 `done` (workflow and local base verification).
+- Repository **Settings → Pages → Source** is set to **GitHub Actions**.
+- Optional repository variables `SITE_URL=https://debangshuc.github.io` and `BASE_PATH=/portfolio` are set. The workflow has fallbacks.
+- Push access to `main`.
+
+**Read before starting**
+
+- [`spec/TECHNICAL_SPEC.md`](./spec/TECHNICAL_SPEC.md) §13
+- [`spec/IMPLEMENTATION_PLAN.md`](./spec/IMPLEMENTATION_PLAN.md) §7
+- [`../state.md`](../state.md)
+
+**Owned files**
+
+- `.github/workflows/deploy.yml` only if a deployment fix is required
+- `README.md` live URL note
+
+**Tasks**
+
+1. Enable Pages source: GitHub Actions.
+2. Push the current `main`.
+3. Watch the deploy workflow to green.
+4. Verify the live URL, a deep path, and an asset under `/portfolio/`.
+5. Record the deployment URL in `state.md`.
+
+**Acceptance criteria**
+
+- [ ] Pages source is GitHub Actions.
+- [ ] The deploy workflow completes successfully.
+- [ ] `https://debangshuc.github.io/portfolio/` loads.
+- [ ] A deep path and an asset resolve under `/portfolio/`.
+- [ ] No secrets are exposed.
+- [ ] `state.md` records the live URL and commit.
+
+**Verification**
+
+Open the live URL, workflow run, and a deep path. Inspect the network panel for asset 404s.
+
+**Out of scope:** final 404, SEO/feed validation, release QA (T14).
 
 ---
 
@@ -395,7 +445,7 @@ npm run check
 
 **Blockers**
 
-- T01 `done` (deployment base path proven).
+- T01 `done` (local `/portfolio/` base path verified; live Pages is T01B).
 - T02 `done` (identity/navigation data).
 - References A-F reviewed.
 - Font files can be downloaded/subset; licences available.
@@ -1054,7 +1104,7 @@ Inspect network and storage.
 
 **Blockers**
 
-- T00-T13 all `done`.
+- T00-T13 and T01B all `done`.
 - About copy approved.
 - Content frozen.
 - GoatCounter dashboard link domain updated to the portfolio URL (manual).

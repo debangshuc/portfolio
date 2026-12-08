@@ -9,10 +9,10 @@
 **Specs:** [`docs/spec/`](docs/spec/)
 **Last updated:** 08 December 2026
 **Current phase:** Foundation
-**Current ticket:** **T02 — Identity, navigation, skills, contributions, path contracts**
-**Application code:** T00 scaffold complete
-**Repository:** `debangshuc/portfolio` (local repo; remote not created)
-**Production URL:** `https://debangshuc.github.io/portfolio/` (planned)
+**Current ticket:** **T03 — Design tokens, fonts, app shell** and **T04 — Content pipeline** (parallel)
+**Application code:** T00-T02 complete
+**Repository:** `debangshuc/portfolio` (remote exists)
+**Production URL:** `https://debangshuc.github.io/portfolio/` (workflow ready; Pages not enabled)
 
 ---
 
@@ -37,10 +37,10 @@ If any of those steps is skipped, the ticket is not ready to start.
 | Content approval | Case study approved; skills approved; About wording pending final approval |
 | Reference images | A-F supplied and analysed |
 | GoatCounter | Site code `debangshu`; dashboard `https://debangshu.goatcounter.com/` |
-| Deployment | Not started; live Pages blocked on GitHub setup |
+| Deployment | Workflow config complete; live Pages blocked on B08 |
 | Project scaffold | Complete (T00) |
-| Application code | T00 scaffold only |
-| Next action | T02 data contracts; T01 config can run in parallel |
+| Application code | T00-T02 complete |
+| Next action | T03 and T04 in parallel; T01B blocked on Pages enablement |
 
 ### 2.1 Ticket status legend
 
@@ -57,11 +57,12 @@ If any of those steps is skipped, the ticket is not ready to start.
 
 | ID | Ticket | Layer | Status | Depends on | Owner / branch | Last note |
 | --- | --- | --- | --- | --- | --- | --- |
-| T00 | Scaffold and structure guardrails | Platform | **done** | — | main / 706f66e | T00 complete |
-| T01 | GitHub Pages pipeline | Platform | blocked | T00 + GitHub repo/Pages | — | External repo setup required |
-| T02 | Identity, navigation, skills, contributions, path contracts | Data | **in_progress** | T00 | primary / ticket/T02-data-contracts | Claimed |
-| T03 | Design tokens, fonts, app shell | Frontend | blocked | T01, T02, references | — | Font assets needed |
-| T04 | Content pipeline, project content, media, helpers | Data | blocked | T00, T02 | — | Media extraction needed |
+| T00 | Scaffold and structure guardrails | Platform | **done** | — | main / 3cb7f2b | T00 complete |
+| T01 | GitHub Pages pipeline configuration | Platform | **done** | T00 | main / f8c19ae | Config + local base path pass |
+| T01B | Enable Pages and verify live deployment | Platform | blocked | T01 + Pages source | — | B08 external |
+| T02 | Identity, navigation, skills, contributions, path contracts | Data | **done** | T00 | main / 9c940a7 | T02 complete |
+| T03 | Design tokens, fonts, app shell | Frontend | **ready** | T01, T02, references | — | Can start |
+| T04 | Content pipeline, project content, media, helpers | Data | **ready** | T00, T02 | — | Can start |
 | T05 | Project detail page | Frontend | blocked | T03, T04 | — | — |
 | T06 | Projects browsing | Frontend | blocked | T05, T04 | — | — |
 | T07 | Log routes and empty state | Frontend | blocked | T06, T05, T04 | — | — |
@@ -78,13 +79,16 @@ If any of those steps is skipped, the ticket is not ready to start.
 ## 3. Active claim
 
 ```text
-Ticket: T02 — Identity, navigation, skills, contributions, path contracts
-Agent/session: primary agent
-Started: 08 Dec 2026
-Branch: ticket/T02-data-contracts
-Files expected: src/types.ts, src/data/*, src/lib/paths.ts
-Blockers confirmed cleared: T00 done; content available
+Ticket: T03 — Design tokens, fonts, app shell
+Agent/session: frontend subagent
+Branch: ticket/T03-shell
+
+Ticket: T04 — Content pipeline, project content, media, helpers
+Agent/session: data subagent
+Branch: ticket/T04-content
 ```
+
+Both tickets own disjoint files. The primary agent is the integrator.
 
 ---
 
@@ -92,13 +96,14 @@ Blockers confirmed cleared: T00 done; content available
 
 | ID | Blocker | Blocks | Owner | Status |
 | --- | --- | --- | --- | --- |
-| B01 | GitHub repository `debangshuc/portfolio` must be created; Pages source set to GitHub Actions | T01, T14 | Debangshu | Open |
+| B01 | GitHub repository `debangshuc/portfolio` must be created | T01, T14 | Debangshu | Resolved: repo exists; T00 pushed |
 | B02 | About copy final approval (135-word revised draft in `CONTENT_SPEC.md` §17.1) | T09, T14 | Debangshu | Pending |
 | B03 | Self-hosted font files and licences downloaded/subset | T03 | Implementing agent | Open |
 | B04 | Source project media fetched from `particle-simulation` repo and converted | T04 | Implementing agent | Open |
 | B05 | GoatCounter dashboard link domain changed from GitHub profile to portfolio URL | T14 | Debangshu | Deferred until site exists |
-| B06 | GitHub Pages environment/variables `SITE_URL`, `BASE_PATH` configured | T01 | Debangshu | Open |
+| B06 | Workflow environment variables `SITE_URL`, `BASE_PATH` configured | T01 | Implementing agent | Resolved: workflow fallbacks; variables optional |
 | B07 | Node.js 22 LTS available locally/CI | T00 | Implementing agent | Resolved: Node 22.23.4 |
+| B08 | GitHub Pages source must be set to GitHub Actions | T01B, T14 | Debangshu | Open |
 
 No ticket may mark these blockers resolved without evidence (link, screenshot, command output, or approval message).
 
@@ -126,7 +131,7 @@ No ticket may mark these blockers resolved without evidence (link, screenshot, c
 | --- | --- | --- | --- |
 | Data / backend-equivalent | T02, T04, T12 | `src/data/`, `src/content/`, `src/lib/`, `src/types.ts`, `src/content.config.ts`, content assets, feed/sitemap/robots endpoints | `.astro` UI, page layouts, CSS |
 | Frontend | T03, T05-T11 | `src/components/`, `src/layouts/`, `src/pages/`, `src/styles/`, figure placement in approved MDX | schemas, content helpers, data values, feed endpoints |
-| Platform | T00, T01, T13, T14 | config, CI, analytics integration, release checks | product content, new features |
+| Platform | T00, T01, T01B, T13, T14 | config, CI, analytics integration, release checks | product content, new features |
 
 If a ticket needs work in another layer, do not mix it. Add a new ticket to §2.2 with explicit dependencies and stop.
 
@@ -224,6 +229,8 @@ Frontend tickets additionally require:
 | --- | --- | --- | --- | --- |
 | 08 Dec 2026 | Spec set | Document review, link/fence checks | PASS | Planning agent |
 | 08 Dec 2026 | T00 | `npm ci`, `npm run typecheck`, `npm run check`, `npm run build` | PASS | Primary agent |
+| 08 Dec 2026 | T01 | `npm ci`, typecheck/check/build with `BASE_PATH=/portfolio`, local preview at `/portfolio/` | PASS (config/local) | T01 subagent |
+| 08 Dec 2026 | T02 | `npm run typecheck`, `npm run check`, full build on merged main | PASS | Primary agent |
 
 Add one row per ticket completion. Do not overwrite previous rows.
 
@@ -235,6 +242,8 @@ Add one row per ticket completion. Do not overwrite previous rows.
 | --- | --- | --- | --- | --- |
 | 08 Dec 2026 | Planning agent | Created specs, reference synthesis, content intake, execution plan, this ledger | Ready for implementation | Start T00 |
 | 08 Dec 2026 | Primary agent | Claimed T00; scaffolded Astro 7, strict TS, aliases, folder boundaries, scripts; verified build | T00 done | T02 in progress; T01 blocked on GitHub setup |
+| 08 Dec 2026 | T01 subagent | Added Pages workflow, deployment README, local `/portfolio/` base-path verification | T01 config done; T01B blocked on Pages enablement | T03/T04 |
+| 08 Dec 2026 | Primary agent | Added typed site/about/navigation/contributions data and path helpers; merged T01/T02; corrected commit identity to `debangshuc` / `chakrabortydebangshu2@gmail.com`; force-pushed main | T02 done; main corrected | T03/T04 in parallel |
 
 Append new entries; keep the history.
 
@@ -264,6 +273,6 @@ Append new entries; keep the history.
 
 ## 14. Next action
 
-**Start T02 — Identity, navigation, skills, contributions, path contracts.**
+**Start T03 and T04 in parallel.**
 
-T01 config can proceed in parallel, but its live deployment acceptance remains blocked until the GitHub repository and Pages settings exist.
+T03 owns the visual shell and design system implementation. T04 owns the content pipeline, approved project MDX, media assets, and query helpers. T01B remains blocked until GitHub Pages is enabled.
