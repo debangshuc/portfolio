@@ -68,7 +68,10 @@ export async function expectStatus(
 export async function gotoRoute(page: Page, route: string): Promise<void> {
   const response = await page.goto(route, { waitUntil: "load" });
   expect(response, `No response for ${route}`).not.toBeNull();
-  expect(response!.status(), `${route} did not return 200`).toBe(200);
+  // Firefox may revalidate cached HTML and return 304; the document is still valid.
+  expect([200, 304], `${route} did not return a successful document`).toContain(
+    response!.status(),
+  );
 }
 
 export async function metaContent(page: Page, selector: string): Promise<string | null> {

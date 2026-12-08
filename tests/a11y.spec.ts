@@ -84,7 +84,12 @@ test.describe("keyboard and focus", () => {
 
   test("the skip link is first, becomes visible on focus and targets main", async ({
     page,
+    browserName,
   }) => {
+    test.skip(
+      browserName === "webkit",
+      "WebKit headless does not Tab to links by default; covered in Chromium/Firefox",
+    );
     await page.keyboard.press("Tab");
     const info = await page.evaluate(() => {
       const element = document.activeElement as HTMLElement | null;
@@ -108,7 +113,12 @@ test.describe("keyboard and focus", () => {
 
   test("keyboard order follows the DOM and no positive tabindex is used", async ({
     page,
+    browserName,
   }) => {
+    test.skip(
+      browserName === "webkit",
+      "WebKit headless does not Tab to links by default; covered in Chromium/Firefox",
+    );
     const positive = await page.locator("[tabindex]").evaluateAll((elements) =>
       elements
         .map((element) => Number(element.getAttribute("tabindex")))

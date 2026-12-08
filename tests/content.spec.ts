@@ -131,10 +131,13 @@ test.describe("project content", () => {
       await expect(figure.locator("figcaption")).toContainText(
         `Fig. 0${index + 1}`,
       );
-      const naturalWidth = await image.evaluate(
-        (img: HTMLImageElement) => img.naturalWidth,
-      );
-      expect(naturalWidth, `figure ${index + 1} image loaded`).toBeGreaterThan(0);
+      await image.scrollIntoViewIfNeeded();
+      await expect
+        .poll(
+          () => image.evaluate((img: HTMLImageElement) => img.naturalWidth),
+          { timeout: 10_000 },
+        )
+        .toBeGreaterThan(0);
     }
   });
 });
