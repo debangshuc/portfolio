@@ -1,0 +1,165 @@
+---
+import type { Contribution } from '../types';
+import Icon from './Icon.astro';
+import DateText from './DateText.astro';
+
+interface Props {
+  item: Contribution;
+}
+
+const { item } = Astro.props;
+const date = new Date(`${item.date}T00:00:00Z`);
+---
+
+<article class="contribution">
+  <div class="contribution__source">
+    <span class="contribution__repo">{item.project}</span>
+    <span class="contribution__type">{item.type}</span>
+  </div>
+
+  <div class="contribution__main">
+    <a
+      class="contribution__title"
+      href={item.url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>{item.title}</span>
+      <Icon name="arrow-up-right" size={16} />
+      <span class="visually-hidden"> (opens in a new tab)</span>
+    </a>
+  </div>
+
+  <div class="contribution__meta">
+    <DateText date={date} />
+    <span class:list={['contribution__status', `contribution__status--${item.status.toLowerCase()}`]}>
+      <span class="contribution__dot" aria-hidden="true"></span>
+      {item.status}
+    </span>
+  </div>
+</article>
+
+<style scoped>
+.contribution {
+  display: grid;
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contribution__source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+}
+
+.contribution__repo {
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  line-height: var(--leading-meta);
+}
+
+.contribution__type {
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-label);
+  text-transform: uppercase;
+}
+
+.contribution__main {
+  min-width: 0;
+}
+
+.contribution__title {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 0.18em;
+}
+
+.contribution__title :global(.icon) {
+  color: var(--color-text-secondary);
+  transition: color var(--duration-fast) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.contribution__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.contribution__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-label);
+  text-transform: uppercase;
+}
+
+.contribution__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+}
+
+.contribution__status--merged .contribution__dot {
+  background: var(--color-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contribution__title:hover {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
+
+  .contribution__title:hover :global(.icon) {
+    color: var(--color-accent);
+    transform: translate(var(--motion-distance), calc(-1 * var(--motion-distance)));
+  }
+}
+
+.contribution__title:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+@media (min-width: 768px) {
+  .contribution {
+    grid-template-columns: minmax(9rem, 2fr) minmax(0, 7fr) minmax(10rem, 3fr);
+    align-items: start;
+    padding-block: var(--space-6);
+  }
+
+  .contribution__meta {
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contribution__title :global(.icon) {
+    transition: none;
+  }
+
+  .contribution__title:hover :global(.icon) {
+    transform: none;
+  }
+}
+</style>

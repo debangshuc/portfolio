@@ -6,10 +6,12 @@ import Section from "../components/Section.astro";
 import ProjectList from "../components/ProjectList.astro";
 import LogList from "../components/LogList.astro";
 import Skills from "../components/Skills.astro";
+import Contributions from "../components/Contributions.astro";
 import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
 import { site } from "../data/site";
 import { about } from "../data/about";
+import { contributions } from "../data/contributions";
 import { getVisibleProjects, getVisiblePosts } from "../lib/content";
 import { withBase } from "../lib/paths";
 
@@ -26,7 +28,7 @@ const sectionOrder = [
   { key: "projects", enabled: homepageProjects.length > 0 },
   { key: "log", enabled: posts.length > 0 },
   { key: "skills", enabled: site.skills.length >= 2 },
-  { key: "openSource", enabled: false },
+  { key: "openSource", enabled: contributions.length > 0 },
   { key: "about", enabled: true },
   { key: "contact", enabled: true },
 ] as const;
@@ -121,6 +123,17 @@ const nameLines = site.name.split(" ") as [string, string];
         groups={site.skills}
         currentlyLearning={learning ? [learning] : undefined}
       />
+    </Section>
+  )}
+
+  {contributions.length > 0 && (
+    <Section
+      id="open-source"
+      index={sectionNumbers.openSource}
+      title="Open source"
+      intro="Pull requests, issues, and documentation changes outside my own projects."
+    >
+      <Contributions items={contributions} />
     </Section>
   )}
 
