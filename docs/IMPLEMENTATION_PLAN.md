@@ -44,6 +44,7 @@ It does **not** mean a server, API, database, authentication, or runtime request
 | Data / backend-equivalent | T02, T04, T12 | `src/data/`, `src/content/`, `src/lib/`, `src/types.ts`, `src/content.config.ts`, content assets, feed/sitemap/robots endpoints | `.astro` UI components, page layouts, CSS, visual design |
 | Frontend | T03, T05-T11 | `src/components/`, `src/layouts/`, `src/pages/`, `src/styles/`, figure placement inside approved MDX | schemas, content query helpers, site data values, feed endpoints |
 | Platform | T00, T01, T01B, T13, T14 | project config, CI, analytics integration, release checks, small cross-cutting fixes | product content, new features, visual redesign |
+| QA | T14A | `tests/`, Playwright config, test scripts and test dependencies | product code, content, data, schemas, visual changes |
 
 If a ticket needs a change in another layer, stop and add a new ticket to `state.md`. Do not mix layers in one ticket.
 
@@ -124,7 +125,8 @@ T09 + T02 ─> T10 Open source
 T03 ─> T11 404
 T04 + T05 + T07 ─> T12 Feeds, sitemap, robots
 T01 + T03 ─> T13 Analytics
-All ─> T14 Release QA
+T13 + T01B ─> T14A Independent QA
+T14A ─> T14 Release QA
 ```
 
 Parallel-safe after T04:
@@ -135,7 +137,7 @@ Parallel-safe after T04:
 - T12 can start after T05 and T07.
 - T14 is last.
 
-To minimise conflicts, the default order is **T00 → T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → T09 → T10 → T11 → T12 → T13 → T01B → T14**.
+To minimise conflicts, the default order is **T00 → T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → T09 → T10 → T11 → T12 → T13 → T01B → T14A → T14**.
 
 ---
 
@@ -158,7 +160,8 @@ To minimise conflicts, the default order is **T00 → T01 → T02 → T03 → T0
 | T11 | 404 page | Frontend | Branded not-found recovery page | T03 | blocked |
 | T12 | RSS, sitemap, robots | Data | Valid feed and discovery endpoints, including empty log | T04, T05, T07 | blocked |
 | T13 | GoatCounter analytics | Platform | Production-only, cookieless analytics with site code `debangshu` | T01, T03 | blocked |
-| T14 | Release QA and launch | Platform | All gates pass and the site is live | All tickets | blocked |
+| T14A | Independent QA and test suite | QA | Fresh-agent browser, content, design, and accessibility test suite | T00-T13, T01B | blocked |
+| T14 | Release QA and launch | Platform | All gates pass and the site is live | All tickets + T14A | blocked |
 
 ---
 
@@ -1096,6 +1099,81 @@ Inspect network and storage.
 
 ---
 
+### T14A — Independent QA and test suite
+
+**Layer:** QA (fresh, independent agents)
+**Goal:** Create and run a comprehensive browser/content/design/accessibility test suite against the completed site without modifying product code.
+**Vertical outcome:** An independent test report that challenges every acceptance criterion and either passes or files precise defects for T14.
+
+**Blockers**
+
+- T00-T13 and T01B `done` (live URL available).
+- Product code and content frozen for the audit.
+- Fresh agents with no prior implementation context. They must not have written T00-T13.
+
+**Read before starting**
+
+- [`spec/PRD.md`](./spec/PRD.md) §11
+- [`spec/CONTENT_SPEC.md`](./spec/CONTENT_SPEC.md) §16, §17
+- [`spec/UI_UX_SPEC.md`](./spec/UI_UX_SPEC.md) §13
+- [`spec/COMPONENT_SPEC.md`](./spec/COMPONENT_SPEC.md) §13
+- [`spec/TECHNICAL_SPEC.md`](./spec/TECHNICAL_SPEC.md) §17
+- [`spec/DESIGN_SYSTEM.md`](./spec/DESIGN_SYSTEM.md) §13-14
+- [`../state.md`](../state.md)
+
+**Owned files**
+
+- `tests/**`
+- `playwright.config.ts`
+- `package.json` test scripts and test-only dev dependencies
+- `package-lock.json`
+- A QA report in `state.md` or `docs/qa/` (no product code)
+- Must not edit `src/**`, `docs/spec/**`, `references/**`, or content.
+
+**Test scope**
+
+1. **Route smoke:** `/portfolio/`, `/portfolio/projects/`, `/portfolio/projects/particle-simulation/`, `/portfolio/log/`, `/portfolio/404.html`, `/portfolio/rss.xml`, `/portfolio/sitemap-index.xml`, `/portfolio/robots.txt`.
+2. **Content integrity:** name, role, focus/objective, Currently items, project status/stack/repo, case-study headings and 250-400-word body, five PR titles/dates/status, skills without collision detection/graphics, About 120-200 words, contact mailto, no résumé, no fake posts.
+3. **Navigation/links:** header/footer/anchors, mobile menu, all internal links under `/portfolio/`, no 404 internal links, external links have `noopener noreferrer`, no broken images.
+4. **Design principles:** charcoal/ivory/muted-grey/sage tokens, no gradients/shadows/large radii/boxed project cards, hero grid only on homepage, typography families, 68ch prose, section numbering sequential with log hidden.
+5. **Responsive:** 320, 375, 768, 1024, 1440 px; no page-level horizontal scroll; 200% zoom; sticky header 64 px.
+6. **Accessibility:** axe on all templates; one h1; landmarks; skip link; keyboard tab order; focus visible; contrast; reduced motion; no-JS content/nav/contact; code blocks focusable; external-link announcements.
+7. **Performance:** compressed JS, font, CSS, HTML budgets; no render-blocking third-party; LCP/CLS proxies; no GIF asset.
+8. **SEO/feeds:** unique titles/descriptions, canonical, OG/Twitter, JSON-LD, RSS valid empty feed, sitemap excludes drafts/404, robots absolute.
+9. **Analytics/privacy:** GoatCounter endpoint `debangshu`, production-only, no cookies/storage, no banner, dashboard link-domain note.
+10. **Base path:** assets and links resolve under `/portfolio/`; root-relative leaks fail.
+
+**Tasks**
+
+1. Add Playwright + axe test dependencies and config.
+2. Build and serve a production preview under `/portfolio/`.
+3. Write the test suite and fixtures.
+4. Run the full suite on Chromium, plus Firefox/WebKit if installed.
+5. Record pass/fail with screenshots/traces for failures.
+6. Do not fix product code. File exact defects in `state.md` with file/route and expected/actual.
+
+**Acceptance criteria**
+
+- [ ] Test suite is committed under `tests/` with scripts.
+- [ ] Full suite runs from a clean install.
+- [ ] Results map to PRD/Content/UI/Component/Technical acceptance IDs.
+- [ ] Any failure is recorded with reproduction steps; no silent skips.
+- [ ] No product code changed by the QA agents.
+- [ ] `state.md` records the QA result and defects for T14.
+
+**Verification**
+
+```powershell
+npm ci
+npx playwright install --with-deps chromium
+npm run test:e2e
+npm run test:a11y
+```
+
+**Out of scope:** product fixes, redesign, new features.
+
+---
+
 ### T14 — Release QA and launch
 
 **Layer:** Platform
@@ -1104,7 +1182,8 @@ Inspect network and storage.
 
 **Blockers**
 
-- T00-T13 and T01B all `done`.
+- T00-T13, T01B, and T14A all `done`.
+- T14A QA defects reviewed; only release-blocking fixes remain.
 - About copy approved.
 - Content frozen.
 - GoatCounter dashboard link domain updated to the portfolio URL (manual).
@@ -1114,6 +1193,7 @@ Inspect network and storage.
 
 - All spec acceptance criteria: [`PRD.md`](./spec/PRD.md) §11, `CONTENT_SPEC.md` §16, `TECHNICAL_SPEC.md` §17, `UI_UX_SPEC.md` §13, `COMPONENT_SPEC.md` §13
 - [`spec/IMPLEMENTATION_PLAN.md`](./spec/IMPLEMENTATION_PLAN.md) §7 launch checklist
+- T14A QA report in [`../state.md`](../state.md)
 - [`../state.md`](../state.md)
 
 **Owned files**
@@ -1128,10 +1208,11 @@ Inspect network and storage.
 4. Run axe, keyboard, no-JS, 200% zoom, 320 px reflow, reduced motion.
 5. Run the browser matrix.
 6. Verify all routes, 404, RSS, sitemap, robots, email, and external links.
-7. Add the final favicon, Apple touch icon, and static 1200 × 630 OG image if not already present.
-8. Verify analytics endpoint and dashboard link domain.
-9. Verify no `[[TODO]]`, no placeholder copy, no broken images.
-10. Update `state.md` to `done` and record the final URL.
+7. Re-run the T14A suite after fixes and confirm it is green.
+8. Add the final favicon, Apple touch icon, and static 1200 × 630 OG image if not already present.
+9. Verify analytics endpoint and dashboard link domain.
+10. Verify no `[[TODO]]`, no placeholder copy, no broken images.
+11. Update `state.md` to `done` and record the final URL.
 
 **Acceptance criteria**
 

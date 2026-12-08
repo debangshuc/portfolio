@@ -61,8 +61,8 @@ If any of those steps is skipped, the ticket is not ready to start.
 | T01 | GitHub Pages pipeline configuration | Platform | **done** | T00 | main / f8c19ae | Config + local base path pass |
 | T01B | Enable Pages and verify live deployment | Platform | blocked | T01 + Pages source | — | B08 external |
 | T02 | Identity, navigation, skills, contributions, path contracts | Data | **done** | T00 | main / 9c940a7 | T02 complete |
-| T03 | Design tokens, fonts, app shell | Frontend | **ready** | T01, T02, references | — | Can start |
-| T04 | Content pipeline, project content, media, helpers | Data | **ready** | T00, T02 | — | Can start |
+| T03 | Design tokens, fonts, app shell | Frontend | **in_progress** | T01, T02, references | subagent / ticket/T03-shell | Font + shell work |
+| T04 | Content pipeline, project content, media, helpers | Data | **in_progress** | T00, T02 | subagent / ticket/T04-content | Content + media work |
 | T05 | Project detail page | Frontend | blocked | T03, T04 | — | — |
 | T06 | Projects browsing | Frontend | blocked | T05, T04 | — | — |
 | T07 | Log routes and empty state | Frontend | blocked | T06, T05, T04 | — | — |
@@ -72,7 +72,8 @@ If any of those steps is skipped, the ticket is not ready to start.
 | T11 | 404 page | Frontend | blocked | T03 | — | — |
 | T12 | RSS, sitemap, robots | Data | blocked | T04, T05, T07 | — | — |
 | T13 | GoatCounter analytics | Platform | blocked | T01, T03 | — | Site code supplied |
-| T14 | Release QA and launch | Platform | blocked | All tickets | — | Content freeze required |
+| T14A | Independent QA and test suite | QA | blocked | T00-T13, T01B | — | Fresh QA agents |
+| T14 | Release QA and launch | Platform | blocked | All tickets + T14A | — | Content freeze required |
 
 ---
 
@@ -132,6 +133,7 @@ No ticket may mark these blockers resolved without evidence (link, screenshot, c
 | Data / backend-equivalent | T02, T04, T12 | `src/data/`, `src/content/`, `src/lib/`, `src/types.ts`, `src/content.config.ts`, content assets, feed/sitemap/robots endpoints | `.astro` UI, page layouts, CSS |
 | Frontend | T03, T05-T11 | `src/components/`, `src/layouts/`, `src/pages/`, `src/styles/`, figure placement in approved MDX | schemas, content helpers, data values, feed endpoints |
 | Platform | T00, T01, T01B, T13, T14 | config, CI, analytics integration, release checks | product content, new features |
+| QA | T14A | `tests/`, Playwright config, test scripts and test dependencies | product code, content, data, schemas, visual changes |
 
 If a ticket needs work in another layer, do not mix it. Add a new ticket to §2.2 with explicit dependencies and stop.
 
