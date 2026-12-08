@@ -18,6 +18,7 @@ concurrency:
 env:
   SITE_URL: ${{ vars.SITE_URL || 'https://debangshuc.github.io' }}
   BASE_PATH: ${{ vars.BASE_PATH || '/portfolio' }}
+  PUBLIC_GOATCOUNTER_SITE: debangshu
 
 jobs:
   build:

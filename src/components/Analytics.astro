@@ -1,0 +1,19 @@
+---
+const siteCode = import.meta.env.PUBLIC_GOATCOUNTER_SITE?.trim();
+const isValidSiteCode = siteCode ? /^[a-z0-9-]+$/i.test(siteCode) : false;
+const enabled = import.meta.env.PROD && isValidSiteCode;
+const endpoint = enabled
+  ? `https://${siteCode}.goatcounter.com/count`
+  : undefined;
+---
+
+{
+  endpoint && (
+    <script
+      is:inline
+      async
+      src="https://gc.zgo.at/count.js"
+      data-goatcounter={endpoint}
+    />
+  )
+}
