@@ -1,0 +1,168 @@
+---
+import HeroGrid from './HeroGrid.astro';
+import MetaList from './MetaList.astro';
+import ArrowLink from './ArrowLink.astro';
+
+interface Action {
+  label: string;
+  href: string;
+  variant?: 'inline' | 'nav' | 'cta' | 'mono';
+  external?: boolean;
+}
+
+interface Meta {
+  label: string;
+  value: string;
+  dot?: boolean;
+  href?: string;
+}
+
+interface Props {
+  nameLines: [string, string];
+  eyebrow: string;
+  focus: string;
+  objective: string;
+  actions: Action[];
+  meta: Meta[];
+}
+
+const { nameLines, eyebrow, focus, objective, actions, meta } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <HeroGrid />
+
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <p class="hero__eyebrow">
+        <span class="hero__rule" aria-hidden="true"></span>
+        <span>{eyebrow}</span>
+      </p>
+
+      <h1 id="hero-title" class="hero__name">
+        <span>{nameLines[0]}</span>{' '}
+        <br class="hero__break" />
+        <span>{nameLines[1]}</span>
+      </h1>
+
+      <p class="hero__focus">{focus}</p>
+      <p class="hero__objective">{objective}</p>
+
+      <div class="hero__actions">
+        {actions.map((action) => (
+          <ArrowLink
+            href={action.href}
+            label={action.label}
+            external={action.external}
+            variant={action.variant ?? 'nav'}
+          />
+        ))}
+      </div>
+    </div>
+
+    <div class="hero__meta">
+      <MetaList items={meta} variant="hero" />
+    </div>
+  </div>
+</section>
+
+<style scoped>
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--hero-padding-top) var(--hero-padding-bottom);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.hero__text {
+  min-width: 0;
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-label);
+  text-transform: uppercase;
+}
+
+.hero__rule {
+  width: 16px;
+  height: 1px;
+  flex: none;
+  background: var(--color-accent);
+}
+
+.hero__name {
+  max-width: 16ch;
+  margin-block: var(--space-5) 0;
+  font-size: var(--text-hero);
+  line-height: var(--leading-hero);
+  letter-spacing: var(--tracking-hero);
+}
+
+.hero__break {
+  display: none;
+}
+
+.hero__focus {
+  max-width: var(--measure-hero);
+  margin-block: var(--space-6) 0;
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+}
+
+.hero__objective {
+  max-width: var(--measure-lead);
+  margin-block: var(--space-4) 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  margin-block-start: var(--space-6);
+}
+
+.hero__meta {
+  align-self: start;
+}
+
+@media (min-width: 768px) {
+  .hero__break {
+    display: inline;
+  }
+
+  .hero__name {
+    max-width: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 1fr) minmax(0, 4fr);
+    align-items: start;
+    gap: var(--grid-gap);
+  }
+
+  .hero__meta {
+    grid-column: 3;
+    padding-block-start: var(--space-2);
+  }
+}
+</style>

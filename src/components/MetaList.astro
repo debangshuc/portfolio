@@ -1,0 +1,97 @@
+---
+interface Item {
+  label: string;
+  value: string;
+  dot?: boolean;
+  href?: string;
+}
+
+interface Props {
+  items: Item[];
+  variant?: 'hero' | 'inline';
+  class?: string;
+}
+
+const { items, variant = 'hero', class: className } = Astro.props;
+---
+
+<dl class:list={['meta-list', `meta-list--${variant}`, className]}>
+  {items.map((item) => (
+    <div>
+      <dt>{item.label}</dt>
+      <dd>
+        {item.dot && <span class="meta-list__dot" aria-hidden="true"></span>}
+        {item.href ? <a href={item.href}>{item.value}</a> : item.value}
+      </dd>
+    </div>
+  ))}
+</dl>
+
+<style scoped>
+.meta-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+}
+
+.meta-list > div {
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.meta-list dt {
+  margin-block-end: var(--space-2);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-label);
+  text-transform: uppercase;
+}
+
+.meta-list dd {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.meta-list dd a {
+  color: var(--color-text);
+}
+
+.meta-list__dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.meta-list--inline {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .meta-list--hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .meta-list--hero > div {
+    padding-inline-end: var(--space-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .meta-list--hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .meta-list--hero > div {
+    padding-inline-end: 0;
+  }
+}
+</style>

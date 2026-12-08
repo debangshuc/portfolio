@@ -1,0 +1,84 @@
+---
+import type { CurrentlyItem } from '../types';
+
+interface Props {
+  items: CurrentlyItem[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+{items.length > 0 && (
+  <div class:list={['currently', className]}>
+    <div class="container">
+      <dl class="currently__list">
+        {items.map((item) => (
+          <div class="currently__item">
+            <dt>{item.label}</dt>
+            <dd>
+              {item.href ? <a href={item.href}>{item.value}</a> : item.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+)}
+
+<style scoped>
+.currently {
+  border-block: 1px solid var(--color-border);
+}
+
+.currently__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin: 0;
+}
+
+.currently__item {
+  padding-block: var(--space-5);
+}
+
+.currently__item + .currently__item {
+  border-block-start: 1px solid var(--color-border);
+}
+
+.currently__item dt {
+  margin-block-end: var(--space-2);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-label);
+  text-transform: uppercase;
+}
+
+.currently__item dd {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.currently__item dd a {
+  color: var(--color-text);
+}
+
+@media (min-width: 768px) {
+  .currently__item {
+    padding-inline-end: var(--space-6);
+  }
+
+  .currently__item + .currently__item {
+    padding-inline-start: var(--space-6);
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--color-border);
+  }
+
+  .currently__item:last-child {
+    padding-inline-end: 0;
+  }
+}
+</style>

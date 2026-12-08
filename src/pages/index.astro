@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Currently from "../components/Currently.astro";
 import Section from "../components/Section.astro";
 import ProjectList from "../components/ProjectList.astro";
 import LogList from "../components/LogList.astro";
@@ -28,13 +30,36 @@ for (const section of sectionOrder) {
     sectionNumbers[section.key] = String(sectionCount).padStart(2, "0");
   }
 }
+
+const nameLines = site.name.split(" ") as [string, string];
 ---
 
 <BaseLayout title={title} description={description} canonicalPath="/">
-  <div class="home-shell container">
-    <h1 class="home-shell__name">{site.name}</h1>
-    <p class="home-shell__role">{site.role}</p>
-  </div>
+  <Hero
+    nameLines={nameLines}
+    eyebrow={site.hero.eyebrow}
+    focus={site.hero.focus}
+    objective={site.hero.objective}
+    actions={[
+      {
+        label: "View projects",
+        href: withBase("/projects/"),
+        variant: "cta",
+      },
+      {
+        label: "Read the log",
+        href: withBase("/log/"),
+        variant: "nav",
+      },
+    ]}
+    meta={[
+      { label: "Focus", value: site.hero.meta.focus },
+      { label: "Studying", value: site.hero.meta.studying },
+      { label: "Status", value: site.hero.meta.status, dot: true },
+    ]}
+  />
+
+  <Currently items={site.currently} />
 
   {homepageProjects.length > 0 && (
     <Section
@@ -76,21 +101,3 @@ for (const section of sectionOrder) {
     </Section>
   )}
 </BaseLayout>
-
-<style scoped>
-.home-shell {
-  padding-block: var(--section-padding-block);
-}
-
-.home-shell__name {
-  font-size: var(--text-h1);
-}
-
-.home-shell__role {
-  margin-block-start: var(--space-4);
-  max-width: var(--measure-lead);
-  color: var(--color-text-secondary);
-  font-size: var(--text-lead);
-  line-height: var(--leading-lead);
-}
-</style>
