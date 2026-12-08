@@ -37,10 +37,10 @@ If any of those steps is skipped, the ticket is not ready to start.
 | Content approval | Case study approved; skills approved; About wording pending final approval |
 | Reference images | A-F supplied and analysed |
 | GoatCounter | Site code `debangshu`; dashboard `https://debangshu.goatcounter.com/` |
-| Deployment | Pages enabled; T01B deploy verification in progress |
+| Deployment | Live: https://debangshuc.github.io/portfolio/ (T01B) |
 | Project scaffold | Complete (T00) |
 | Application code | T00-T02 complete |
-| Next action | T03 and T04 in progress; verify T01B deploy |
+| Next action | Integrate T03/T04; T01B done |
 
 ### 2.1 Ticket status legend
 
@@ -59,7 +59,7 @@ If any of those steps is skipped, the ticket is not ready to start.
 | --- | --- | --- | --- | --- | --- | --- |
 | T00 | Scaffold and structure guardrails | Platform | **done** | — | main / 3cb7f2b | T00 complete |
 | T01 | GitHub Pages pipeline configuration | Platform | **done** | T00 | main / f8c19ae | Config + local base path pass |
-| T01B | Enable Pages and verify live deployment | Platform | **in_progress** | T01 + Pages source | primary / main | Pages enabled; deploy verifying |
+| T01B | Enable Pages and verify live deployment | Platform | **done** | T01 + Pages source | main / 195b714 | Live URL 200, sitemap 200, 404 works |
 | T02 | Identity, navigation, skills, contributions, path contracts | Data | **done** | T00 | main / 9c940a7 | T02 complete |
 | T03 | Design tokens, fonts, app shell | Frontend | **in_progress** | T01, T02, references | subagent / ticket/T03-shell | Font + shell work |
 | T04 | Content pipeline, project content, media, helpers | Data | **in_progress** | T00, T02 | subagent / ticket/T04-content | Content + media work |
@@ -87,10 +87,6 @@ Branch: ticket/T03-shell
 Ticket: T04 — Content pipeline, project content, media, helpers
 Agent/session: data subagent
 Branch: ticket/T04-content
-
-Ticket: T01B — Enable Pages and verify live deployment
-Agent/session: primary agent
-Branch: main
 ```
 
 The tickets own disjoint files. The primary agent is the integrator.
@@ -237,6 +233,7 @@ Frontend tickets additionally require:
 | 08 Dec 2026 | T00 | `npm ci`, `npm run typecheck`, `npm run check`, `npm run build` | PASS | Primary agent |
 | 08 Dec 2026 | T01 | `npm ci`, typecheck/check/build with `BASE_PATH=/portfolio`, local preview at `/portfolio/` | PASS (config/local) | T01 subagent |
 | 08 Dec 2026 | T02 | `npm run typecheck`, `npm run check`, full build on merged main | PASS | Primary agent |
+| 08 Dec 2026 | T01B | Live `/portfolio/` 200, sitemap 200, missing path 404, workflow green | PASS | Primary agent |
 
 Add one row per ticket completion. Do not overwrite previous rows.
 
@@ -250,6 +247,7 @@ Add one row per ticket completion. Do not overwrite previous rows.
 | 08 Dec 2026 | Primary agent | Claimed T00; scaffolded Astro 7, strict TS, aliases, folder boundaries, scripts; verified build | T00 done | T02 in progress; T01 blocked on GitHub setup |
 | 08 Dec 2026 | T01 subagent | Added Pages workflow, deployment README, local `/portfolio/` base-path verification | T01 config done; T01B blocked on Pages enablement | T03/T04 |
 | 08 Dec 2026 | Primary agent | Added typed site/about/navigation/contributions data and path helpers; merged T01/T02; corrected commit identity to `debangshuc` / `chakrabortydebangshu2@gmail.com`; force-pushed main | T02 done; main corrected | T03/T04 in parallel |
+| 08 Dec 2026 | Primary agent | Enabled Pages, fixed CI typecheck to run `astro sync`, deployed live | T01B done; live URL 200 | Integrate T03/T04 |
 
 Append new entries; keep the history.
 
