@@ -11,7 +11,13 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "typecheck": "astro sync && tsc --noEmit"
+    "typecheck": "astro sync && tsc --noEmit",
+    "test:build": "cross-env BASE_PATH=/portfolio SITE_URL=https://debangshuc.github.io PUBLIC_GOATCOUNTER_SITE=debangshu npm run build",
+    "test:serve": "cross-env BASE_PATH=/portfolio astro preview --host 127.0.0.1 --port 4321",
+    "test:server": "npm run test:build && npm run test:serve",
+    "test:e2e": "playwright test",
+    "test:a11y": "playwright test tests/a11y.spec.ts",
+    "test:install": "playwright install chromium"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
@@ -21,7 +27,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^22.0.0",
+    "cross-env": "^10.1.0",
     "sharp": "^0.34.0",
     "typescript": "^6.0.3"
   }
