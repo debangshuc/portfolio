@@ -1,0 +1,121 @@
+---
+import NavLinks from "./NavLinks.astro";
+import Icon from "./Icon.astro";
+import type { NavItem } from "../types";
+
+interface Props {
+  items: NavItem[];
+  currentPath: string;
+}
+
+const { items, currentPath } = Astro.props;
+---
+
+<details class="mobile-menu" data-mobile-menu>
+  <summary class="mobile-menu__summary">
+    <span>Menu</span>
+    <Icon name="chevron-down" class="mobile-menu__chevron" />
+  </summary>
+  <div class="mobile-menu__panel">
+    <div class="container">
+      <NavLinks
+        items={items}
+        currentPath={currentPath}
+        variant="mobile"
+        ariaLabel="Mobile"
+      />
+    </div>
+  </div>
+</details>
+
+<script>
+  const menus = document.querySelectorAll<HTMLDetailsElement>(
+    "details[data-mobile-menu]",
+  );
+
+  for (const menu of menus) {
+    menu.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      if (!event.target.closest("a")) return;
+      menu.open = false;
+    });
+
+    menu.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !menu.open) return;
+      const summary = menu.querySelector("summary");
+      menu.open = false;
+      if (summary instanceof HTMLElement) summary.focus();
+    });
+  }
+</script>
+
+<style scoped>
+.mobile-menu {
+  flex: none;
+}
+
+@media (min-width: 768px) {
+  .mobile-menu {
+    display: none;
+  }
+}
+
+.mobile-menu__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: var(--weight-body-medium);
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.mobile-menu__summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mobile-menu__summary:hover {
+    color: var(--color-text);
+  }
+}
+
+.mobile-menu__summary :global(.mobile-menu__chevron) {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.mobile-menu[open] :global(.mobile-menu__chevron) {
+  transform: rotate(180deg);
+}
+
+.mobile-menu__panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 60;
+  background-color: var(--color-surface);
+  border-block-end: var(--border-hairline);
+}
+
+@media (min-width: 768px) {
+  .mobile-menu__panel {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu__summary :global(.mobile-menu__chevron) {
+    transition: none;
+  }
+
+  .mobile-menu[open] .mobile-menu__summary :global(.mobile-menu__chevron) {
+    transform: none;
+  }
+}
+</style>

@@ -1,0 +1,82 @@
+---
+import NavLinks from "./NavLinks.astro";
+import MobileMenu from "./MobileMenu.astro";
+import { site } from "../data/site";
+import { navigation } from "../data/navigation";
+import { withBase } from "../lib/paths";
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a class="wordmark" href={withBase("/")}>
+      <span class="wordmark__mark" aria-hidden="true"></span>
+      <span class="wordmark__name">{site.name}</span>
+    </a>
+
+    <NavLinks
+      items={navigation}
+      currentPath={currentPath}
+      variant="desktop"
+      ariaLabel="Primary"
+    />
+
+    <MobileMenu items={navigation} currentPath={currentPath} />
+  </div>
+</header>
+
+<style scoped>
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-height);
+  background-color: var(--color-bg);
+  border-block-end: var(--border-hairline);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-display);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wordmark:hover {
+    color: var(--color-text);
+  }
+}
+
+.wordmark__mark {
+  display: inline-block;
+  flex: none;
+  width: 4px;
+  height: 4px;
+  background-color: var(--color-accent);
+}
+
+.wordmark__name {
+  line-height: 1;
+}
+</style>

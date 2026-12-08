@@ -23,6 +23,8 @@ npm run preview
 - `src/pages/` — routes and composition.
 - `src/styles/` — tokens and global styles.
 - `src/assets/` — imported images and fonts.
+- `src/assets/fonts/` — self-hosted Latin WOFF2 files (Space Grotesk, Inter, IBM Plex Mono).
+- `public/fonts/licenses/` — SIL OFL 1.1 licence texts for the self-hosted fonts.
 - `public/` — static files copied as-is.
 
 Planning documents, the implementation ledger, and visual references are kept

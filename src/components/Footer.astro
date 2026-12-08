@@ -1,0 +1,202 @@
+---
+import NavLinks from "./NavLinks.astro";
+import Icon from "./Icon.astro";
+import { site } from "../data/site";
+import { navigation } from "../data/navigation";
+import type { NavItem } from "../types";
+
+const year = new Date().getFullYear();
+
+const footerNavigation = [
+  ...navigation,
+  { label: "RSS", href: "/rss.xml" },
+] satisfies NavItem[];
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__columns">
+      <div class="footer-column footer-column--identity">
+        <p class="footer-name">{site.name}</p>
+        <p class="footer-statement">{site.role}</p>
+        <p class="footer-availability">{site.availability}</p>
+      </div>
+
+      <div class="footer-column">
+        <NavLinks
+          items={footerNavigation}
+          currentPath={Astro.url.pathname}
+          variant="footer"
+          ariaLabel="Footer"
+        />
+      </div>
+
+      <div class="footer-column">
+        <ul class="footer-links">
+          <li>
+            <a class="footer-link" href={`mailto:${site.email}`}>
+              <Icon name="mail" />
+              <span>Email Debangshu</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="footer-link"
+              href={site.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="github" />
+              <span>GitHub profile</span>
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="footer-link"
+              href={site.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="linkedin" />
+              <span>LinkedIn profile</span>
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          {
+            site.links.source && (
+              <li>
+                <a
+                  class="footer-link"
+                  href={site.links.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="github" />
+                  <span>Source repository</span>
+                  <span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            )
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© {year} {site.name}</p>
+      <p>Built with Astro</p>
+      <a class="footer-top-link" href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<style scoped>
+.site-footer {
+  background-color: var(--color-bg);
+  border-block-start: var(--border-strong);
+}
+
+.site-footer__inner {
+  padding-block: var(--space-8) var(--space-6);
+}
+
+.site-footer__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+}
+
+@media (min-width: 768px) {
+  .site-footer__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer__columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+.footer-column {
+  max-width: var(--measure-footer);
+}
+
+.footer-name {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-h3);
+  line-height: var(--leading-h3);
+}
+
+.footer-statement {
+  margin-block-start: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.footer-availability {
+  margin-block-start: var(--space-3);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-meta);
+  line-height: var(--leading-label);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 24px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-small);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-link:hover {
+    color: var(--color-accent);
+  }
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-block-start: var(--space-7);
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-hairline);
+  color: var(--color-text-secondary);
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+}
+
+.footer-top-link {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-top-link:hover {
+    color: var(--color-accent);
+  }
+}
+
+@media (min-width: 768px) {
+  .site-footer__bottom {
+    justify-content: space-between;
+  }
+}
+</style>

@@ -1,18 +1,32 @@
 ---
-const title = 'Portfolio scaffold';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+
+const title = "Debangshu Chakraborty — Computer Science undergraduate";
+const description = site.description;
 ---
 
-<!doctype html>
-<html lang="en-GB">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-  </head>
-  <body>
-    <main>
-      <h1>{title}</h1>
-      <p>Project scaffold. Implementation begins with T00.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout title={title} description={description} canonicalPath="/">
+  <div class="home-shell container">
+    <h1 class="home-shell__name">{site.name}</h1>
+    <p class="home-shell__role">{site.role}</p>
+  </div>
+</BaseLayout>
+
+<style scoped>
+.home-shell {
+  padding-block: var(--section-padding-block);
+}
+
+.home-shell__name {
+  font-size: var(--text-h1);
+}
+
+.home-shell__role {
+  margin-block-start: var(--space-4);
+  max-width: var(--measure-lead);
+  color: var(--color-text-secondary);
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+}
+</style>

@@ -1,0 +1,150 @@
+---
+import { stripBase, withBase } from "../lib/paths";
+import type { NavItem } from "../types";
+
+interface Props {
+  items: NavItem[];
+  currentPath: string;
+  variant: "desktop" | "mobile" | "footer";
+  ariaLabel: string;
+}
+
+const { items, currentPath, variant, ariaLabel } = Astro.props;
+
+function normalizePath(path: string): string {
+  const [pathname = "/"] = path.split(/[?#]/);
+  const stripped = stripBase(pathname || "/");
+  if (stripped === "/") return "/";
+  return `/${stripped.replace(/^\/+|\/+$/g, "")}`;
+}
+
+function targetPath(href: string): string {
+  const [withoutHash = ""] = href.split("#");
+  const [pathname = ""] = withoutHash.split("?");
+  return normalizePath(pathname || "/");
+}
+
+const current = normalizePath(currentPath);
+
+const resolved = items.map((item) => {
+  const href = item.external ? item.href : withBase(item.href);
+  const isAnchor = item.href.includes("#");
+  const target = targetPath(item.href);
+  const isExact = current === target;
+  const isPrefix =
+    target !== "/" && (current === target || current.startsWith(`${target}/`));
+  const active =
+    variant !== "footer" &&
+    !isAnchor &&
+    (item.match === "prefix" ? isPrefix : isExact);
+
+  return {
+    ...item,
+    href,
+    isAnchor,
+    isExact,
+    active,
+    ariaCurrent: active
+      ? ((isExact ? "page" : "true") as "page" | "true")
+      : undefined,
+  };
+});
+---
+
+<nav class:list={["nav", `nav--${variant}`]} aria-label={ariaLabel}>
+  <ul class="nav__list">
+    {
+      resolved.map((item) => (
+        <li class="nav__item">
+          <a
+            class:list={["nav__link", { "is-active": item.active }]}
+            href={item.href}
+            aria-current={item.ariaCurrent}
+            target={item.external ? "_blank" : undefined}
+            rel={item.external ? "noopener noreferrer" : undefined}
+          >
+            {item.label}
+            {item.external && (
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            )}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style scoped>
+.nav__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-body-medium);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav__link:hover {
+    color: var(--color-text);
+  }
+}
+
+.nav__link.is-active {
+  color: var(--color-accent);
+}
+
+.nav--desktop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .nav--desktop {
+    display: block;
+  }
+
+  .nav--desktop .nav__list {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .nav--desktop .nav__link {
+    font-size: var(--text-small);
+    border-block-end: 2px solid transparent;
+  }
+
+  .nav--desktop .nav__link.is-active {
+    border-block-end-color: var(--color-accent);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav--desktop .nav__link.is-active:hover {
+      color: var(--color-accent-hover);
+    }
+  }
+}
+
+.nav--mobile .nav__item + .nav__item {
+  border-block-start: var(--border-hairline);
+}
+
+.nav--footer .nav__list {
+  gap: var(--space-2);
+}
+
+.nav--footer .nav__link {
+  min-height: 24px;
+  font-size: var(--text-small);
+  font-weight: var(--weight-body);
+}
+</style>
