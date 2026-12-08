@@ -1,6 +1,6 @@
 ---
 import { site } from "../data/site";
-import { absoluteUrl } from "../lib/paths";
+import { absoluteUrl, withBase } from "../lib/paths";
 import spaceGroteskUrl from "../assets/fonts/space-grotesk-latin-var.woff2?url";
 import interUrl from "../assets/fonts/inter-latin-var.woff2?url";
 
@@ -29,12 +29,9 @@ const {
 } = Astro.props;
 
 const canonical = absoluteUrl(canonicalPath);
-const isExternalImage = image ? /^(?:[a-z]+:)?\/\//i.test(image) : false;
-const imageUrl = image
-  ? isExternalImage
-    ? image
-    : absoluteUrl(image)
-  : undefined;
+const socialImage = image ?? '/og-default.png';
+const isExternalImage = /^(?:[a-z]+:)?\/\//i.test(socialImage);
+const imageUrl = isExternalImage ? socialImage : absoluteUrl(socialImage);
 const rssUrl = absoluteUrl("/rss.xml");
 const structuredData = jsonLd
   ? Array.isArray(jsonLd)
@@ -57,6 +54,8 @@ const structuredData = jsonLd
 <meta name="generator" content={Astro.generator} />
 
 <link rel="canonical" href={canonical} />
+<link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+<link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
 <link
   rel="alternate"
   type="application/rss+xml"
@@ -85,18 +84,16 @@ const structuredData = jsonLd
 <meta property="og:url" content={canonical} />
 <meta property="og:site_name" content={site.name} />
 <meta property="og:locale" content="en_GB" />
-{
-  imageUrl && (
-    <>
-      <meta property="og:image" content={imageUrl} />
-      <meta name="twitter:image" content={imageUrl} />
-    </>
-  )
-}
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${site.name} — ${site.role}`} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={`${site.name} — ${site.role}`} />
 
 <meta
   name="twitter:card"
-  content={imageUrl ? "summary_large_image" : "summary"}
+  content="summary_large_image"
 />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />

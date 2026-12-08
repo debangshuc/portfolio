@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Debangshu Chakraborty — Computer Science Engineering undergraduate">
+  <rect width="1200" height="630" fill="#111315"/>
+  <g stroke="#e6e6e1" stroke-opacity="0.035" stroke-width="1">
+    <path d="M0 64h1200M0 128h1200M0 192h1200M0 256h1200M0 320h1200M0 384h1200M0 448h1200M0 512h1200M0 576h1200"/>
+    <path d="M64 0v630M128 0v630M192 0v630M256 0v630M320 0v630M384 0v630M448 0v630M512 0v630M576 0v630M640 0v630M704 0v630M768 0v630M832 0v630M896 0v630M960 0v630M1024 0v630M1088 0v630M1152 0v630"/>
+  </g>
+  <rect x="64" y="64" width="1072" height="502" fill="none" stroke="#2a2f33"/>
+  <path d="M96 152h24" stroke="#9ab99f" stroke-width="2"/>
+  <text x="134" y="160" font-family="ui-monospace, Consolas, monospace" font-size="22" letter-spacing="3" fill="#858b90">COMPUTER SCIENCE ENGINEERING UNDERGRADUATE</text>
+  <text x="94" y="290" font-family="Arial, Helvetica, sans-serif" font-size="78" font-weight="700" letter-spacing="-2" fill="#e6e6e1">Debangshu</text>
+  <text x="94" y="374" font-family="Arial, Helvetica, sans-serif" font-size="78" font-weight="700" letter-spacing="-2" fill="#e6e6e1">Chakraborty</text>
+  <text x="96" y="454" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#858b90">Systems · Backend · Web</text>
+  <text x="96" y="516" font-family="ui-monospace, Consolas, monospace" font-size="20" letter-spacing="1" fill="#9ab99f">debangshuc.github.io/portfolio</text>
+</svg>
