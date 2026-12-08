@@ -9,9 +9,15 @@ interface Props {
   project: ProjectSummary;
   index: number;
   variant?: 'home' | 'index';
+  headingLevel?: 2 | 3;
 }
 
-const { project, index, variant = 'home' } = Astro.props;
+const {
+  project,
+  index,
+  variant = 'home',
+  headingLevel = 3,
+} = Astro.props;
 const displayIndex = String(index).padStart(2, '0');
 const href = withBase(`/projects/${project.slug}/`);
 ---
@@ -20,12 +26,21 @@ const href = withBase(`/projects/${project.slug}/`);
   <span class="project-entry__index" aria-hidden="true">{displayIndex}</span>
 
   <div class="project-entry__main">
-    <h3 class="project-entry__title">
-      <a href={href}>
-        <span>{project.title}</span>
-        <Icon name="arrow-right" size={16} />
-      </a>
-    </h3>
+    {headingLevel === 2 ? (
+      <h2 class="project-entry__title">
+        <a href={href}>
+          <span>{project.title}</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </h2>
+    ) : (
+      <h3 class="project-entry__title">
+        <a href={href}>
+          <span>{project.title}</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </h3>
+    )}
     <p class="project-entry__summary">{project.summary}</p>
   </div>
 

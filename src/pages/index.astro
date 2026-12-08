@@ -13,7 +13,7 @@ import { site } from "../data/site";
 import { about } from "../data/about";
 import { contributions } from "../data/contributions";
 import { getVisibleProjects, getVisiblePosts } from "../lib/content";
-import { withBase } from "../lib/paths";
+import { withBase, absoluteUrl } from "../lib/paths";
 
 const title = "Debangshu Chakraborty — Computer Science undergraduate";
 const description = site.description;
@@ -43,9 +43,31 @@ for (const section of sectionOrder) {
 }
 
 const nameLines = site.name.split(" ") as [string, string];
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  description: site.description,
+  url: absoluteUrl("/"),
+  sameAs: [site.links.github, site.links.linkedin],
+  knowsAbout: [
+    "Systems programming",
+    "Low-level software",
+    "Algorithms",
+    "Computer architecture",
+    "Operating systems",
+  ],
+};
 ---
 
-<BaseLayout title={title} description={description} canonicalPath="/">
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/"
+  jsonLd={personJsonLd}
+>
   <Hero
     nameLines={nameLines}
     eyebrow={site.hero.eyebrow}

@@ -20,7 +20,12 @@ const { projects, variant = 'home', showAllLink } = Astro.props;
     <ol>
       {projects.map((project, index) => (
         <li>
-          <ProjectEntry project={project} index={index + 1} variant={variant} />
+          <ProjectEntry
+            project={project}
+            index={index + 1}
+            variant={variant}
+            headingLevel={variant === 'index' ? 2 : 3}
+          />
         </li>
       ))}
     </ol>

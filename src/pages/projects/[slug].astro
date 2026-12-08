@@ -33,7 +33,7 @@ const neighbours = await getProjectNeighbours(data.slug);
 
 const canonicalPath = `/projects/${data.slug}/`;
 const title = `${data.title} — ${site.name}`;
-const description = data.summary;
+const description = `${data.summary} A project case study.`;
 ---
 
 <BaseLayout title={title} description={description} canonicalPath={canonicalPath}>
