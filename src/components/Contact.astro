@@ -1,0 +1,76 @@
+---
+import ArrowLink from './ArrowLink.astro';
+
+interface Link {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+interface Props {
+  text: string;
+  email: string;
+  links: Link[];
+}
+
+const { text, email, links } = Astro.props;
+---
+
+<div class="contact">
+  <p class="contact__text">{text}</p>
+
+  <a class="contact__email" href={`mailto:${email}`}>{email}</a>
+
+  <ul class="contact__links">
+    {links.map((link) => (
+      <li>
+        <ArrowLink
+          href={link.href}
+          label={link.label}
+          external={link.external}
+          variant="mono"
+        />
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style scoped>
+.contact__text {
+  max-width: var(--measure-lead);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.contact__email {
+  display: inline-block;
+  max-width: 100%;
+  margin-block-start: var(--space-6);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: var(--weight-display);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 0.18em;
+}
+
+.contact__email:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  margin-block-start: var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+</style>

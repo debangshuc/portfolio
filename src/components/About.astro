@@ -1,0 +1,55 @@
+---
+import FactsList from './FactsList.astro';
+
+interface Fact {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  paragraphs: string[];
+  facts: Fact[];
+}
+
+const { paragraphs, facts } = Astro.props;
+---
+
+<div class="about">
+  <div class="about__prose">
+    {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+  <div class="about__facts">
+    <FactsList items={facts} />
+  </div>
+</div>
+
+<style scoped>
+.about {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.about__prose {
+  max-width: var(--measure-prose);
+}
+
+.about__prose p {
+  margin: 0;
+}
+
+.about__prose p + p {
+  margin-block-start: var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .about {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: var(--grid-gap);
+    align-items: start;
+  }
+
+  .about__facts {
+    padding-block-start: var(--space-1);
+  }
+}
+</style>

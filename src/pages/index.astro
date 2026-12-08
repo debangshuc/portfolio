@@ -5,7 +5,11 @@ import Currently from "../components/Currently.astro";
 import Section from "../components/Section.astro";
 import ProjectList from "../components/ProjectList.astro";
 import LogList from "../components/LogList.astro";
+import Skills from "../components/Skills.astro";
+import About from "../components/About.astro";
+import Contact from "../components/Contact.astro";
 import { site } from "../data/site";
+import { about } from "../data/about";
 import { getVisibleProjects, getVisiblePosts } from "../lib/content";
 import { withBase } from "../lib/paths";
 
@@ -16,10 +20,15 @@ const allProjects = await getVisibleProjects();
 const posts = await getVisiblePosts();
 const homepageProjects = allProjects.slice(0, 3);
 const hasShipped = allProjects.some((project) => project.status === "shipped");
+const learning = site.currently.find((item) => item.label === "Learning")?.value;
 
 const sectionOrder = [
   { key: "projects", enabled: homepageProjects.length > 0 },
   { key: "log", enabled: posts.length > 0 },
+  { key: "skills", enabled: site.skills.length >= 2 },
+  { key: "openSource", enabled: false },
+  { key: "about", enabled: true },
+  { key: "contact", enabled: true },
 ] as const;
 
 const sectionNumbers: Record<string, string> = {};
@@ -100,4 +109,33 @@ const nameLines = site.name.split(" ") as [string, string];
       />
     </Section>
   )}
+
+  {site.skills.length >= 2 && (
+    <Section
+      id="skills"
+      index={sectionNumbers.skills}
+      title="Technical skills"
+      intro="What I use, and where I have used it."
+    >
+      <Skills
+        groups={site.skills}
+        currentlyLearning={learning ? [learning] : undefined}
+      />
+    </Section>
+  )}
+
+  <Section id="about" index={sectionNumbers.about} title="About">
+    <About paragraphs={about.paragraphs} facts={about.facts} />
+  </Section>
+
+  <Section id="contact" index={sectionNumbers.contact} title="Contact">
+    <Contact
+      text={site.contact.text}
+      email={site.email}
+      links={[
+        { label: "GitHub", href: site.links.github, external: true },
+        { label: "LinkedIn", href: site.links.linkedin, external: true },
+      ]}
+    />
+  </Section>
 </BaseLayout>
