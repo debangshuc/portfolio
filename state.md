@@ -37,10 +37,10 @@ If any of those steps is skipped, the ticket is not ready to start.
 | Content approval | Case study approved; skills approved; About wording pending final approval |
 | Reference images | A-F supplied and analysed |
 | GoatCounter | Site code `debangshu`; dashboard `https://debangshu.goatcounter.com/` |
-| Deployment | Workflow config complete; live Pages blocked on B08 |
+| Deployment | Pages enabled; T01B deploy verification in progress |
 | Project scaffold | Complete (T00) |
 | Application code | T00-T02 complete |
-| Next action | T03 and T04 in parallel; T01B blocked on Pages enablement |
+| Next action | T03 and T04 in progress; verify T01B deploy |
 
 ### 2.1 Ticket status legend
 
@@ -59,7 +59,7 @@ If any of those steps is skipped, the ticket is not ready to start.
 | --- | --- | --- | --- | --- | --- | --- |
 | T00 | Scaffold and structure guardrails | Platform | **done** | — | main / 3cb7f2b | T00 complete |
 | T01 | GitHub Pages pipeline configuration | Platform | **done** | T00 | main / f8c19ae | Config + local base path pass |
-| T01B | Enable Pages and verify live deployment | Platform | blocked | T01 + Pages source | — | B08 external |
+| T01B | Enable Pages and verify live deployment | Platform | **in_progress** | T01 + Pages source | primary / main | Pages enabled; deploy verifying |
 | T02 | Identity, navigation, skills, contributions, path contracts | Data | **done** | T00 | main / 9c940a7 | T02 complete |
 | T03 | Design tokens, fonts, app shell | Frontend | **in_progress** | T01, T02, references | subagent / ticket/T03-shell | Font + shell work |
 | T04 | Content pipeline, project content, media, helpers | Data | **in_progress** | T00, T02 | subagent / ticket/T04-content | Content + media work |
@@ -87,9 +87,13 @@ Branch: ticket/T03-shell
 Ticket: T04 — Content pipeline, project content, media, helpers
 Agent/session: data subagent
 Branch: ticket/T04-content
+
+Ticket: T01B — Enable Pages and verify live deployment
+Agent/session: primary agent
+Branch: main
 ```
 
-Both tickets own disjoint files. The primary agent is the integrator.
+The tickets own disjoint files. The primary agent is the integrator.
 
 ---
 
@@ -104,7 +108,7 @@ Both tickets own disjoint files. The primary agent is the integrator.
 | B05 | GoatCounter dashboard link domain changed from GitHub profile to portfolio URL | T14 | Debangshu | Deferred until site exists |
 | B06 | Workflow environment variables `SITE_URL`, `BASE_PATH` configured | T01 | Implementing agent | Resolved: workflow fallbacks; variables optional |
 | B07 | Node.js 22 LTS available locally/CI | T00 | Implementing agent | Resolved: Node 22.23.4 |
-| B08 | GitHub Pages source must be set to GitHub Actions | T01B, T14 | Debangshu | Open |
+| B08 | GitHub Pages source must be set to GitHub Actions | T01B, T14 | Debangshu | Resolved: Pages source is GitHub Actions |
 
 No ticket may mark these blockers resolved without evidence (link, screenshot, command output, or approval message).
 
