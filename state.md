@@ -8,10 +8,10 @@
 **Plan:** [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md)
 **Specs:** [`docs/spec/`](docs/spec/)
 **Last updated:** 08 December 2026
-**Current phase:** Pre-implementation
-**Current ticket:** **T00 — Scaffold and structure guardrails**
-**Application code:** None yet
-**Repository:** `debangshuc/portfolio` (to be created)
+**Current phase:** Foundation
+**Current ticket:** **T02 — Identity, navigation, skills, contributions, path contracts**
+**Application code:** T00 scaffold complete
+**Repository:** `debangshuc/portfolio` (local repo; remote not created)
 **Production URL:** `https://debangshuc.github.io/portfolio/` (planned)
 
 ---
@@ -37,10 +37,10 @@ If any of those steps is skipped, the ticket is not ready to start.
 | Content approval | Case study approved; skills approved; About wording pending final approval |
 | Reference images | A-F supplied and analysed |
 | GoatCounter | Site code `debangshu`; dashboard `https://debangshu.goatcounter.com/` |
-| Deployment | Not started |
-| Project scaffold | Not started |
-| Application code | None |
-| Next action | Start **T00** |
+| Deployment | Not started; live Pages blocked on GitHub setup |
+| Project scaffold | Complete (T00) |
+| Application code | T00 scaffold only |
+| Next action | T02 data contracts; T01 config can run in parallel |
 
 ### 2.1 Ticket status legend
 
@@ -57,9 +57,9 @@ If any of those steps is skipped, the ticket is not ready to start.
 
 | ID | Ticket | Layer | Status | Depends on | Owner / branch | Last note |
 | --- | --- | --- | --- | --- | --- | --- |
-| T00 | Scaffold and structure guardrails | Platform | **ready** | — | — | Start here |
+| T00 | Scaffold and structure guardrails | Platform | **done** | — | main / 706f66e | T00 complete |
 | T01 | GitHub Pages pipeline | Platform | blocked | T00 + GitHub repo/Pages | — | External repo setup required |
-| T02 | Identity, navigation, skills, contributions, path contracts | Data | blocked | T00 | — | Content available |
+| T02 | Identity, navigation, skills, contributions, path contracts | Data | **in_progress** | T00 | primary / ticket/T02-data-contracts | Claimed |
 | T03 | Design tokens, fonts, app shell | Frontend | blocked | T01, T02, references | — | Font assets needed |
 | T04 | Content pipeline, project content, media, helpers | Data | blocked | T00, T02 | — | Media extraction needed |
 | T05 | Project detail page | Frontend | blocked | T03, T04 | — | — |
@@ -77,17 +77,13 @@ If any of those steps is skipped, the ticket is not ready to start.
 
 ## 3. Active claim
 
-No ticket is claimed.
-
-When claiming, replace this section with:
-
 ```text
-Ticket: Txx — <title>
-Agent/session: <id>
-Started: <date/time>
-Branch: ticket/Txx-slug
-Files expected: <list>
-Blockers confirmed cleared: yes
+Ticket: T02 — Identity, navigation, skills, contributions, path contracts
+Agent/session: primary agent
+Started: 08 Dec 2026
+Branch: ticket/T02-data-contracts
+Files expected: src/types.ts, src/data/*, src/lib/paths.ts
+Blockers confirmed cleared: T00 done; content available
 ```
 
 ---
@@ -102,7 +98,7 @@ Blockers confirmed cleared: yes
 | B04 | Source project media fetched from `particle-simulation` repo and converted | T04 | Implementing agent | Open |
 | B05 | GoatCounter dashboard link domain changed from GitHub profile to portfolio URL | T14 | Debangshu | Deferred until site exists |
 | B06 | GitHub Pages environment/variables `SITE_URL`, `BASE_PATH` configured | T01 | Debangshu | Open |
-| B07 | Node.js 22 LTS available locally/CI | T00 | Implementing agent | Verify at start |
+| B07 | Node.js 22 LTS available locally/CI | T00 | Implementing agent | Resolved: Node 22.23.4 |
 
 No ticket may mark these blockers resolved without evidence (link, screenshot, command output, or approval message).
 
@@ -227,6 +223,7 @@ Frontend tickets additionally require:
 | Date | Ticket | Checks | Result | By |
 | --- | --- | --- | --- | --- |
 | 08 Dec 2026 | Spec set | Document review, link/fence checks | PASS | Planning agent |
+| 08 Dec 2026 | T00 | `npm ci`, `npm run typecheck`, `npm run check`, `npm run build` | PASS | Primary agent |
 
 Add one row per ticket completion. Do not overwrite previous rows.
 
@@ -237,6 +234,7 @@ Add one row per ticket completion. Do not overwrite previous rows.
 | Date | Agent/session | Action | Result | Next |
 | --- | --- | --- | --- | --- |
 | 08 Dec 2026 | Planning agent | Created specs, reference synthesis, content intake, execution plan, this ledger | Ready for implementation | Start T00 |
+| 08 Dec 2026 | Primary agent | Claimed T00; scaffolded Astro 7, strict TS, aliases, folder boundaries, scripts; verified build | T00 done | T02 in progress; T01 blocked on GitHub setup |
 
 Append new entries; keep the history.
 
@@ -266,6 +264,6 @@ Append new entries; keep the history.
 
 ## 14. Next action
 
-**Start T00 — Scaffold and structure guardrails.**
+**Start T02 — Identity, navigation, skills, contributions, path contracts.**
 
-Before editing, claim T00 in §3 and set it to `in_progress` in §2.2.
+T01 config can proceed in parallel, but its live deployment acceptance remains blocked until the GitHub repository and Pages settings exist.
