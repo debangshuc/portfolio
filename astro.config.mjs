@@ -10,6 +10,7 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
+  compressHTML: true,
   build: {
     format: 'directory',
   },

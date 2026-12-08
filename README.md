@@ -47,3 +47,36 @@ $env:SITE_URL="https://debangshuc.github.io"
 npm run build
 npm run preview
 ```
+
+## Deployment
+
+GitHub Pages deploys run from [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
+
+- **Push to `main`:** installs dependencies, runs `npm run check`, builds with
+  `SITE_URL` and `BASE_PATH`, uploads `dist/`, and deploys with the official
+  GitHub Pages actions.
+- **Pull requests:** run the same install/check/build steps and do not deploy.
+- **Runtime:** Node 22 with npm cache; one concurrent Pages deployment, newer
+  runs cancel in-progress ones.
+- **Permissions:** `contents: read`, `pages: write`, `id-token: write`; no
+  extra secrets.
+- **Environment:** the deploy job targets the `github-pages` environment.
+
+Required repository variables (Settings → Secrets and variables → Actions →
+Variables):
+
+| Variable | Value |
+| --- | --- |
+| `SITE_URL` | `https://debangshuc.github.io` |
+| `BASE_PATH` | `/portfolio` |
+
+The workflow falls back to these values when the variables are unset.
+
+Before the first deploy, the repository owner must enable Pages once:
+
+1. Open **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+
+Until that manual step is done, the workflow can build but deployment stays
+blocked. The site then serves from
+`https://debangshuc.github.io/portfolio/`.
