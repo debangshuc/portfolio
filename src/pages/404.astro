@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import { site } from '../data/site';
+import { withBase } from '../lib/paths';
+
+const title = `Page not found — ${site.name}`;
+const description = 'The requested page could not be found.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/404.html"
+  noindex
+>
+  <div class="container">
+    <PageHeader
+      kicker="404 / Not found"
+      title="This page doesn't exist."
+      intro="The link may be out of date, or the page may have moved."
+    >
+      <nav class="not-found__links" aria-label="Recovery">
+        <ArrowLink href={withBase('/')} label="Home" variant="nav" />
+        <ArrowLink href={withBase('/projects/')} label="Projects" variant="nav" />
+        <ArrowLink href={withBase('/log/')} label="Log" variant="nav" />
+      </nav>
+    </PageHeader>
+  </div>
+</BaseLayout>
+
+<style scoped>
+.not-found__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-block-start: var(--space-6);
+}
+</style>
