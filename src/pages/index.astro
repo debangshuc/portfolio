@@ -2,19 +2,22 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import ProjectList from "../components/ProjectList.astro";
+import LogList from "../components/LogList.astro";
 import { site } from "../data/site";
-import { getVisibleProjects } from "../lib/content";
+import { getVisibleProjects, getVisiblePosts } from "../lib/content";
 import { withBase } from "../lib/paths";
 
 const title = "Debangshu Chakraborty — Computer Science undergraduate";
 const description = site.description;
 
 const allProjects = await getVisibleProjects();
+const posts = await getVisiblePosts();
 const homepageProjects = allProjects.slice(0, 3);
 const hasShipped = allProjects.some((project) => project.status === "shipped");
 
 const sectionOrder = [
   { key: "projects", enabled: homepageProjects.length > 0 },
+  { key: "log", enabled: posts.length > 0 },
 ] as const;
 
 const sectionNumbers: Record<string, string> = {};
@@ -46,6 +49,27 @@ for (const section of sectionOrder) {
         showAllLink={
           allProjects.length > 3
             ? { label: "All projects", href: withBase("/projects/") }
+            : undefined
+        }
+      />
+    </Section>
+  )}
+
+  {posts.length > 0 && (
+    <Section
+      id="log"
+      index={sectionNumbers.log}
+      title="Engineering log"
+      intro="Notes from debugging, building, and working through computer science."
+    >
+      <LogList
+        posts={posts}
+        limit={3}
+        variant="home"
+        showRss
+        showAllLink={
+          posts.length > 3
+            ? { label: "All posts", href: withBase("/log/") }
             : undefined
         }
       />

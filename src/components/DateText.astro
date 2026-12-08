@@ -1,0 +1,26 @@
+---
+import { formatDate, isoDate } from '../lib/dates';
+
+interface Props {
+  date: Date;
+  class?: string;
+}
+
+const { date, class: className } = Astro.props;
+---
+
+<time class:list={['date-text', className]} datetime={isoDate(date)}>
+  {formatDate(date)}
+</time>
+
+<style scoped>
+.date-text {
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-meta);
+  line-height: var(--leading-meta);
+  white-space: nowrap;
+}
+</style>

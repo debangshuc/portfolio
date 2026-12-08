@@ -1,0 +1,86 @@
+---
+import type { PostSummary } from '../types';
+import LogEntry from './LogEntry.astro';
+import ArrowLink from './ArrowLink.astro';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  posts: PostSummary[];
+  limit?: number;
+  variant?: 'home' | 'index';
+  showRss?: boolean;
+  showAllLink?: {
+    label: string;
+    href: string;
+  };
+}
+
+const {
+  posts,
+  limit,
+  variant = 'home',
+  showRss = false,
+  showAllLink,
+} = Astro.props;
+
+const visible = typeof limit === 'number' ? posts.slice(0, limit) : posts;
+const hasActions = showRss || Boolean(showAllLink);
+---
+
+{visible.length > 0 && (
+  <div class="log-list">
+    <ol>
+      {visible.map((post) => (
+        <li>
+          <LogEntry post={post} variant={variant} />
+        </li>
+      ))}
+    </ol>
+
+    {hasActions && (
+      <div class="log-list__actions">
+        {showRss && (
+          <ArrowLink
+            href={withBase('/rss.xml')}
+            label="RSS"
+            icon="rss"
+            variant="mono"
+          />
+        )}
+        {showAllLink && (
+          <ArrowLink href={showAllLink.href} label={showAllLink.label} variant="nav" />
+        )}
+      </div>
+    )}
+  </div>
+)}
+
+<style scoped>
+.log-list {
+  border-top: 1px solid var(--color-border);
+}
+
+.log-list ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log-list li:last-child :global(.log-entry) {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.log-list__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--space-5);
+  padding-block-start: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .log-list__actions {
+    justify-content: flex-end;
+  }
+}
+</style>

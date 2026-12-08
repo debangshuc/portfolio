@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LogList from '../../components/LogList.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { site } from '../../data/site';
+import { getVisiblePosts } from '../../lib/content';
+
+const posts = await getVisiblePosts();
+const title = `Engineering log — ${site.name}`;
+const description =
+  'Notes from debugging, building, and working through computer science by Debangshu Chakraborty.';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/log/">
+  <div class="container">
+    <PageHeader
+      kicker="Log"
+      title="Engineering log"
+      intro="Notes from debugging, building, and working through computer science."
+    />
+
+    {posts.length > 0 ? (
+      <LogList posts={posts} variant="index" showRss />
+    ) : (
+      <EmptyState
+        label="No entries"
+        title="No posts yet."
+        body="Notes will appear here as projects and coursework produce something worth writing down."
+        action={{ label: 'Email me', href: `mailto:${site.email}` }}
+      />
+    )}
+  </div>
+</BaseLayout>

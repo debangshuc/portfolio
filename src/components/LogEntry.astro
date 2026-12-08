@@ -1,0 +1,130 @@
+---
+import type { PostSummary } from '../types';
+import DateText from './DateText.astro';
+import TagList from './TagList.astro';
+import Icon from './Icon.astro';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  post: PostSummary;
+  variant?: 'home' | 'index';
+}
+
+const { post, variant = 'home' } = Astro.props;
+const href = withBase(`/log/${post.slug}/`);
+---
+
+<article class:list={['log-entry', `log-entry--${variant}`]}>
+  <div class="log-entry__date">
+    <DateText date={post.publishedAt} />
+  </div>
+
+  <div class="log-entry__main">
+    <h3 class="log-entry__title">
+      <a href={href}>
+        <span>{post.title}</span>
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </h3>
+    {variant === 'index' && (
+      <p class="log-entry__description">{post.description}</p>
+    )}
+  </div>
+
+  <div class="log-entry__tags">
+    <TagList tags={post.tags} max={3} />
+  </div>
+</article>
+
+<style scoped>
+.log-entry {
+  display: grid;
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.log-entry__date {
+  display: flex;
+  align-items: baseline;
+}
+
+.log-entry__main {
+  min-width: 0;
+}
+
+.log-entry__title {
+  margin: 0;
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-h3);
+}
+
+.log-entry__title a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.log-entry__title :global(.icon) {
+  color: var(--color-text-secondary);
+  transition: color var(--duration-fast) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.log-entry__description {
+  max-width: 62ch;
+  margin-block: var(--space-2) 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.log-entry__tags {
+  display: flex;
+  align-items: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .log-entry__title a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.18em;
+  }
+
+  .log-entry__title a:hover :global(.icon) {
+    color: var(--color-accent);
+    transform: translateX(var(--motion-distance));
+  }
+}
+
+.log-entry__title a:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+@media (min-width: 768px) {
+  .log-entry {
+    grid-template-columns: minmax(7.5rem, 2fr) minmax(0, 7fr) minmax(8rem, 3fr);
+    align-items: start;
+    padding-block: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .log-entry__title :global(.icon) {
+    transition: none;
+  }
+
+  .log-entry__title a:hover :global(.icon) {
+    transform: none;
+  }
+}
+</style>
