@@ -9,10 +9,10 @@
 **Specs:** [`docs/spec/`](docs/spec/)
 **Last updated:** 08 December 2026
 **Current phase:** Foundation
-**Current ticket:** **T03 — Design tokens, fonts, app shell** and **T04 — Content pipeline** (parallel)
-**Application code:** T00-T02 complete
+**Current ticket:** **T03 — Design tokens, fonts, app shell**
+**Application code:** T00-T04 complete
 **Repository:** `debangshuc/portfolio` (remote exists)
-**Production URL:** `https://debangshuc.github.io/portfolio/` (workflow ready; Pages not enabled)
+**Production URL:** `https://debangshuc.github.io/portfolio/` (live; T01B done)
 
 ---
 
@@ -39,8 +39,8 @@ If any of those steps is skipped, the ticket is not ready to start.
 | GoatCounter | Site code `debangshu`; dashboard `https://debangshu.goatcounter.com/` |
 | Deployment | Live: https://debangshuc.github.io/portfolio/ (T01B) |
 | Project scaffold | Complete (T00) |
-| Application code | T00-T02 complete |
-| Next action | Integrate T03/T04; T01B done |
+| Application code | T00-T04 complete |
+| Next action | Integrate T03; then T05 |
 
 ### 2.1 Ticket status legend
 
@@ -62,8 +62,8 @@ If any of those steps is skipped, the ticket is not ready to start.
 | T01B | Enable Pages and verify live deployment | Platform | **done** | T01 + Pages source | main / 195b714 | Live URL 200, sitemap 200, 404 works |
 | T02 | Identity, navigation, skills, contributions, path contracts | Data | **done** | T00 | main / 9c940a7 | T02 complete |
 | T03 | Design tokens, fonts, app shell | Frontend | **in_progress** | T01, T02, references | subagent / ticket/T03-shell | Font + shell work |
-| T04 | Content pipeline, project content, media, helpers | Data | **in_progress** | T00, T02 | subagent / ticket/T04-content | Content + media work |
-| T05 | Project detail page | Frontend | blocked | T03, T04 | — | — |
+| T04 | Content pipeline, project content, media, helpers | Data | **done** | T00, T02 | main / e81e37c | T04 complete |
+| T05 | Project detail page | Frontend | blocked | T03, T04 | — | T04 done; waiting T03 |
 | T06 | Projects browsing | Frontend | blocked | T05, T04 | — | — |
 | T07 | Log routes and empty state | Frontend | blocked | T06, T05, T04 | — | — |
 | T08 | Homepage hero and Currently | Frontend | blocked | T06, T07, T02 | — | — |
@@ -83,13 +83,9 @@ If any of those steps is skipped, the ticket is not ready to start.
 Ticket: T03 — Design tokens, fonts, app shell
 Agent/session: frontend subagent
 Branch: ticket/T03-shell
-
-Ticket: T04 — Content pipeline, project content, media, helpers
-Agent/session: data subagent
-Branch: ticket/T04-content
 ```
 
-The tickets own disjoint files. The primary agent is the integrator.
+The primary agent is the integrator.
 
 ---
 
@@ -100,7 +96,7 @@ The tickets own disjoint files. The primary agent is the integrator.
 | B01 | GitHub repository `debangshuc/portfolio` must be created | T01, T14 | Debangshu | Resolved: repo exists; T00 pushed |
 | B02 | About copy final approval (135-word revised draft in `CONTENT_SPEC.md` §17.1) | T09, T14 | Debangshu | Pending |
 | B03 | Self-hosted font files and licences downloaded/subset | T03 | Implementing agent | Open |
-| B04 | Source project media fetched from `particle-simulation` repo and converted | T04 | Implementing agent | Open |
+| B04 | Source project media fetched from `particle-simulation` repo and converted | T04 | Implementing agent | Resolved: WebP still 61 KB; diagram 134 KB |
 | B05 | GoatCounter dashboard link domain changed from GitHub profile to portfolio URL | T14 | Debangshu | Deferred until site exists |
 | B06 | Workflow environment variables `SITE_URL`, `BASE_PATH` configured | T01 | Implementing agent | Resolved: workflow fallbacks; variables optional |
 | B07 | Node.js 22 LTS available locally/CI | T00 | Implementing agent | Resolved: Node 22.23.4 |
@@ -234,6 +230,7 @@ Frontend tickets additionally require:
 | 08 Dec 2026 | T01 | `npm ci`, typecheck/check/build with `BASE_PATH=/portfolio`, local preview at `/portfolio/` | PASS (config/local) | T01 subagent |
 | 08 Dec 2026 | T02 | `npm run typecheck`, `npm run check`, full build on merged main | PASS | Primary agent |
 | 08 Dec 2026 | T01B | Live `/portfolio/` 200, sitemap 200, missing path 404, workflow green | PASS | Primary agent |
+| 08 Dec 2026 | T04 | `npm ci`, typecheck, check, build on merged main; schema negative tests passed; 1 project/0 posts; media sizes checked | PASS | T04 subagent + primary |
 
 Add one row per ticket completion. Do not overwrite previous rows.
 
@@ -248,6 +245,7 @@ Add one row per ticket completion. Do not overwrite previous rows.
 | 08 Dec 2026 | T01 subagent | Added Pages workflow, deployment README, local `/portfolio/` base-path verification | T01 config done; T01B blocked on Pages enablement | T03/T04 |
 | 08 Dec 2026 | Primary agent | Added typed site/about/navigation/contributions data and path helpers; merged T01/T02; corrected commit identity to `debangshuc` / `chakrabortydebangshu2@gmail.com`; force-pushed main | T02 done; main corrected | T03/T04 in parallel |
 | 08 Dec 2026 | Primary agent | Enabled Pages, fixed CI typecheck to run `astro sync`, deployed live | T01B done; live URL 200 | Integrate T03/T04 |
+| 08 Dec 2026 | T04 subagent | Added schemas, approved MDX, media assets, content helpers, dates/reading time; negative schema tests | T04 done; merged e81e37c | Integrate T03; then T05 |
 
 Append new entries; keep the history.
 
@@ -277,6 +275,6 @@ Append new entries; keep the history.
 
 ## 14. Next action
 
-**Start T03 and T04 in parallel.**
+**Integrate T03, then start T05.**
 
-T03 owns the visual shell and design system implementation. T04 owns the content pipeline, approved project MDX, media assets, and query helpers. T01B remains blocked until GitHub Pages is enabled.
+T03 is the only remaining foundation blocker. T04 content/media is approved and merged. The empty log produces a benign glob-loader warning; do not add a placeholder post.
